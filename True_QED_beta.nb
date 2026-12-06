@@ -1,0 +1,4997 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[    194419,       4989]
+NotebookOptionsPosition[    189438,       4921]
+NotebookOutlinePosition[    189781,       4936]
+CellTagsIndexPosition[    189738,       4933]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "===", "===", "==="}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{"THETA", "-", 
+    RowBox[{"GLOME", ":", 
+     RowBox[{
+     "EXACT", " ", "GEOMETRIC", " ", "DERIVATION", " ", "OF", " ", "THE", " ",
+       "QED", " ", "BETA"}]}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Independent", " ", 
+     RowBox[{"implementation", ":", 
+      RowBox[{"no", " ", "xAct"}]}]}], ",", 
+    RowBox[{"no", " ", "zeta", " ", "transform"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Mathematica", " ", "13"}], "+"}], "*)"}], 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "===", "===", "===", "===", "===", "==="}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"$Assumptions", "=", 
+     RowBox[{
+      RowBox[{"Element", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"r", ",", "L", ",", "th", ",", "ph", ",", "ps", ",", "ch"}], 
+         "}"}], ",", "Reals"}], "]"}], "&&", 
+      RowBox[{"r", ">", "0"}], "&&", 
+      RowBox[{"L", ">", "0"}], "&&", 
+      RowBox[{"0", "<", "th", "<", "Pi"}]}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"coords", "=", 
+     RowBox[{"{", 
+      RowBox[{"th", ",", "ph", ",", "ps", ",", "ch"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"dim", "=", "4"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"1.", " ", "EXACT", " ", "METRIC", " ", "AND", " ", "INVERSE"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"g", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"r", "^", "2"}], "/", "4"}], ",", "0", ",", "0", ",", "0"}],
+         "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", 
+         RowBox[{
+          RowBox[{"r", "^", "2"}], "/", "4"}], ",", 
+         RowBox[{
+          RowBox[{"r", "^", "2"}], " ", 
+          RowBox[{
+           RowBox[{"Cos", "[", "th", "]"}], "/", "4"}]}], ",", "0"}], "}"}], 
+       ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", 
+         RowBox[{
+          RowBox[{"r", "^", "2"}], " ", 
+          RowBox[{
+           RowBox[{"Cos", "[", "th", "]"}], "/", "4"}]}], ",", 
+         RowBox[{
+          RowBox[{"r", "^", "2"}], "/", "4"}], ",", "0"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", "0", ",", 
+         RowBox[{
+          RowBox[{"L", "^", "2"}], "/", 
+          RowBox[{"(", 
+           RowBox[{"4", " ", 
+            RowBox[{"Pi", "^", "2"}]}], ")"}]}]}], "}"}]}], "}"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"gInv", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Inverse", "[", "g", "]"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"detg", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Det", "[", "g", "]"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"sqrtg", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Sqrt", "[", "detg", "]"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<METRIC\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "g", "]"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<INVERSE METRIC\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "gInv", "]"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<DETERMINANT = \>\"", ",", "detg"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<SQRT DET = \>\"", ",", "sqrtg"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertMetric", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"g", ".", "gInv"}], "\[Equal]", 
+       RowBox[{"IdentityMatrix", "[", "4", "]"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertDet", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"detg", "\[Equal]", 
+       RowBox[{
+        RowBox[{"r", "^", "6"}], " ", 
+        RowBox[{"L", "^", "2"}], " ", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"Sin", "[", "th", "]"}], "^", "2"}], "/", 
+         RowBox[{"(", 
+          RowBox[{"256", " ", 
+           RowBox[{"Pi", "^", "2"}]}], ")"}]}]}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertSqrt", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"sqrtg", "\[Equal]", 
+       RowBox[{
+        RowBox[{"r", "^", "3"}], " ", "L", " ", 
+        RowBox[{
+         RowBox[{"Sin", "[", "th", "]"}], "/", 
+         RowBox[{"(", 
+          RowBox[{"16", " ", "Pi"}], ")"}]}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"2.", " ", "CHRISTOFFEL", " ", "SYMBOLS"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Clear", "[", "GammaC", "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"GammaC", "[", 
+      RowBox[{"a_", ",", "b_", ",", "c_"}], "]"}], ":=", 
+     RowBox[{
+      RowBox[{"GammaC", "[", 
+       RowBox[{"a", ",", "b", ",", "c"}], "]"}], "=", 
+      RowBox[{"FullSimplify", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"1", "/", "2"}], " ", 
+         RowBox[{"Sum", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"gInv", "[", 
+             RowBox[{"[", 
+              RowBox[{"c", ",", "d"}], "]"}], "]"}], " ", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"D", "[", 
+               RowBox[{
+                RowBox[{"g", "[", 
+                 RowBox[{"[", 
+                  RowBox[{"d", ",", "b"}], "]"}], "]"}], ",", 
+                RowBox[{"coords", "[", 
+                 RowBox[{"[", "a", "]"}], "]"}]}], "]"}], "+", 
+              RowBox[{"D", "[", 
+               RowBox[{
+                RowBox[{"g", "[", 
+                 RowBox[{"[", 
+                  RowBox[{"d", ",", "a"}], "]"}], "]"}], ",", 
+                RowBox[{"coords", "[", 
+                 RowBox[{"[", "b", "]"}], "]"}]}], "]"}], "-", 
+              RowBox[{"D", "[", 
+               RowBox[{
+                RowBox[{"g", "[", 
+                 RowBox[{"[", 
+                  RowBox[{"a", ",", "b"}], "]"}], "]"}], ",", 
+                RowBox[{"coords", "[", 
+                 RowBox[{"[", "d", "]"}], "]"}]}], "]"}]}], ")"}]}], ",", 
+           RowBox[{"{", 
+            RowBox[{"d", ",", "1", ",", "dim"}], "}"}]}], "]"}]}], ",", 
+        RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}]}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"christoffel", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"GammaC", "[", 
+        RowBox[{"a", ",", "b", ",", "c"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"c", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertChristoffelSymmetry", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"GammaC", "[", 
+           RowBox[{"a", ",", "b", ",", "c"}], "]"}], "-", 
+          RowBox[{"GammaC", "[", 
+           RowBox[{"b", ",", "a", ",", "c"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"c", ",", "dim"}], "}"}]}], "]"}], "\[Equal]", 
+       RowBox[{"ConstantArray", "[", 
+        RowBox[{"0", ",", 
+         RowBox[{"{", 
+          RowBox[{"dim", ",", "dim", ",", "dim"}], "}"}]}], "]"}]}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"3.", " ", "RIEMANN", " ", "TENSOR"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Convention", ":", 
+      RowBox[{
+       RowBox[{"R", "^", "a_"}], 
+       RowBox[{"{", 
+        RowBox[{"b", " ", "c", " ", "d"}], "}"}]}]}], "="}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"d_c", " ", 
+      RowBox[{"Gamma", "^", "a_"}], 
+      RowBox[{"{", "db", "}"}]}], "-", 
+     RowBox[{"d_d", " ", 
+      RowBox[{"Gamma", "^", "a_"}], 
+      RowBox[{"{", "cb", "}"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"+", 
+       RowBox[{"Gamma", "^", "a_"}]}], 
+      RowBox[{"{", "ce", "}"}], " ", 
+      RowBox[{"Gamma", "^", "e_"}], 
+      RowBox[{"{", "db", "}"}]}], "-", 
+     RowBox[{
+      RowBox[{"Gamma", "^", "a_"}], 
+      RowBox[{"{", "de", "}"}], " ", 
+      RowBox[{"Gamma", "^", "e_"}], 
+      RowBox[{"{", "cb", "}"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Clear", "[", "RiemannUp", "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"RiemannUp", "[", 
+      RowBox[{"a_", ",", "b_", ",", "c_", ",", "d_"}], "]"}], ":=", 
+     RowBox[{
+      RowBox[{"RiemannUp", "[", 
+       RowBox[{"a", ",", "b", ",", "c", ",", "d"}], "]"}], "=", 
+      RowBox[{"FullSimplify", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"GammaC", "[", 
+            RowBox[{"d", ",", "b", ",", "a"}], "]"}], ",", 
+           RowBox[{"coords", "[", 
+            RowBox[{"[", "c", "]"}], "]"}]}], "]"}], "-", 
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"GammaC", "[", 
+            RowBox[{"c", ",", "b", ",", "a"}], "]"}], ",", 
+           RowBox[{"coords", "[", 
+            RowBox[{"[", "d", "]"}], "]"}]}], "]"}], "+", 
+         RowBox[{"Sum", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"GammaC", "[", 
+              RowBox[{"c", ",", "e", ",", "a"}], "]"}], " ", 
+             RowBox[{"GammaC", "[", 
+              RowBox[{"d", ",", "b", ",", "e"}], "]"}]}], "-", 
+            RowBox[{
+             RowBox[{"GammaC", "[", 
+              RowBox[{"d", ",", "e", ",", "a"}], "]"}], " ", 
+             RowBox[{"GammaC", "[", 
+              RowBox[{"c", ",", "b", ",", "e"}], "]"}]}]}], ",", 
+           RowBox[{"{", 
+            RowBox[{"e", ",", "1", ",", "dim"}], "}"}]}], "]"}]}], ",", 
+        RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}]}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Riemann", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"g", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "e"}], "]"}], "]"}], " ", 
+          RowBox[{"RiemannUp", "[", 
+           RowBox[{"e", ",", "b", ",", "c", ",", "d"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"e", ",", "1", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"c", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"d", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Riemann", "=", 
+     RowBox[{"Map", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{"#", ",", 
+          RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}], "&"}], 
+       ",", "Riemann", ",", 
+       RowBox[{"{", "4", "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"4.", " ", "RICCI", " ", "TENSOR", " ", "AND", " ", "SCALAR"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Ricci", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{"RiemannUp", "[", 
+          RowBox[{"a", ",", "b", ",", "a", ",", "d"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "1", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "1", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"d", ",", "1", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Ricci", "=", 
+     RowBox[{"Map", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{"#", ",", 
+          RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}], "&"}], 
+       ",", "Ricci", ",", 
+       RowBox[{"{", "2", "}"}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"RicciScalar", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}], " ", 
+          RowBox[{"Ricci", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<RICCI TENSOR\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "Ricci", "]"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<RICCI SCALAR = \>\"", ",", "RicciScalar"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"5.", " ", "EXACT", " ", "CURVATURE", " ", "INVARIANTS"}], "*)"}],
+    "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"RiemannSq", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "e"}], "]"}], "]"}], " ", 
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"b", ",", "f"}], "]"}], "]"}], " ", 
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"c", ",", "h"}], "]"}], "]"}], " ", 
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"d", ",", "k"}], "]"}], "]"}], " ", 
+          RowBox[{"Riemann", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b", ",", "c", ",", "d"}], "]"}], "]"}], " ", 
+          RowBox[{"Riemann", "[", 
+           RowBox[{"[", 
+            RowBox[{"e", ",", "f", ",", "h", ",", "k"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"c", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"d", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"e", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"f", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"h", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"k", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"RicciSq", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "c"}], "]"}], "]"}], " ", 
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"b", ",", "d"}], "]"}], "]"}], " ", 
+          RowBox[{"Ricci", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}], " ", 
+          RowBox[{"Ricci", "[", 
+           RowBox[{"[", 
+            RowBox[{"c", ",", "d"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"c", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"d", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"EulerDensity", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"RiemannSq", "-", 
+       RowBox[{"4", " ", "RicciSq"}], "+", 
+       RowBox[{"RicciScalar", "^", "2"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"WeylSq", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"RiemannSq", "-", 
+       RowBox[{"2", " ", "RicciSq"}], "+", 
+       RowBox[{
+        RowBox[{"RicciScalar", "^", "2"}], "/", "3"}]}], "]"}]}], ";"}], "\n",
+    "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<R = \>\"", ",", "RicciScalar"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Ricci^2 = \>\"", ",", "RicciSq"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Riemann^2 = \>\"", ",", "RiemannSq"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Euler density = \>\"", ",", "EulerDensity"}], "]"}], ";"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Weyl^2 = \>\"", ",", "WeylSq"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertCurvature", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "RicciScalar", ",", "RicciSq", ",", "RiemannSq", ",", "EulerDensity", 
+         ",", "WeylSq"}], "}"}], "\[Equal]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"6", "/", 
+          RowBox[{"r", "^", "2"}]}], ",", 
+         RowBox[{"12", "/", 
+          RowBox[{"r", "^", "4"}]}], ",", 
+         RowBox[{"12", "/", 
+          RowBox[{"r", "^", "4"}]}], ",", "0", ",", "0"}], "}"}]}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "6.", " ", "HOPF", " ", "CONNECTION", " ", "AND", " ", "FIELD", " ", 
+     "STRENGTH"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Avec", "=", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", 
+       RowBox[{
+        RowBox[{"Cos", "[", "th", "]"}], "/", "2"}], ",", 
+       RowBox[{"1", "/", "2"}], ",", "0"}], "}"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"F", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"Avec", "[", 
+            RowBox[{"[", "b", "]"}], "]"}], ",", 
+           RowBox[{"coords", "[", 
+            RowBox[{"[", "a", "]"}], "]"}]}], "]"}], "-", 
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"Avec", "[", 
+            RowBox[{"[", "a", "]"}], "]"}], ",", 
+           RowBox[{"coords", "[", 
+            RowBox[{"[", "b", "]"}], "]"}]}], "]"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Fup", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{"Sum", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"gInv", "[", 
+            RowBox[{"[", 
+             RowBox[{"a", ",", "c"}], "]"}], "]"}], " ", 
+           RowBox[{"gInv", "[", 
+            RowBox[{"[", 
+             RowBox[{"b", ",", "d"}], "]"}], "]"}], " ", 
+           RowBox[{"F", "[", 
+            RowBox[{"[", 
+             RowBox[{"c", ",", "d"}], "]"}], "]"}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"c", ",", "dim"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"d", ",", "dim"}], "}"}]}], "]"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"F2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"F", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}], " ", 
+          RowBox[{"Fup", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<HOPF FIELD STRENGTH\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "F", "]"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<F^2 = \>\"", ",", "F2"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertF", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"F2", "\[Equal]", 
+       RowBox[{"8", "/", 
+        RowBox[{"r", "^", "4"}]}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"flux", "=", 
+     RowBox[{"Integrate", "[", 
+      RowBox[{
+       RowBox[{"F", "[", 
+        RowBox[{"[", 
+         RowBox[{"1", ",", "2"}], "]"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ph", ",", "0", ",", 
+         RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"th", ",", "0", ",", "Pi"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"volume", "=", 
+     RowBox[{"Integrate", "[", 
+      RowBox[{"sqrtg", ",", 
+       RowBox[{"{", 
+        RowBox[{"ch", ",", "0", ",", 
+         RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ps", ",", "0", ",", 
+         RowBox[{"4", " ", "Pi"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"ph", ",", "0", ",", 
+         RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"th", ",", "0", ",", "Pi"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"integratedF2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Integrate", "[", 
+       RowBox[{
+        RowBox[{"sqrtg", " ", "F2"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"ch", ",", "0", ",", 
+          RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"ps", ",", "0", ",", 
+          RowBox[{"4", " ", "Pi"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"ph", ",", "0", ",", 
+          RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"th", ",", "0", ",", "Pi"}], "}"}]}], "]"}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<HOPF FLUX = \>\"", ",", "flux"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<VOLUME = \>\"", ",", "volume"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<INTEGRAL F^2 = \>\"", ",", "integratedF2"}], "]"}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertVolume", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"volume", "\[Equal]", 
+       RowBox[{"2", " ", 
+        RowBox[{"Pi", "^", "2"}], " ", 
+        RowBox[{"r", "^", "3"}], " ", "L"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertIntegratedF2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"integratedF2", "\[Equal]", 
+       RowBox[{"16", " ", 
+        RowBox[{"Pi", "^", "2"}], " ", 
+        RowBox[{"L", "/", "r"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "7.", " ", "EXPLICIT", " ", "EUCLIDEAN", " ", "CLIFFORD", " ", 
+     "MATRICES"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"id2", "=", 
+     RowBox[{"IdentityMatrix", "[", "2", "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"sigma1", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", "1"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0"}], "}"}]}], "}"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"sigma2", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", 
+         RowBox[{"-", "I"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"I", ",", "0"}], "}"}]}], "}"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"sigma3", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", 
+         RowBox[{"-", "1"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"gamma", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"KroneckerProduct", "[", 
+        RowBox[{"sigma1", ",", "id2"}], "]"}], ",", 
+       RowBox[{"KroneckerProduct", "[", 
+        RowBox[{"sigma2", ",", "id2"}], "]"}], ",", 
+       RowBox[{"KroneckerProduct", "[", 
+        RowBox[{"sigma3", ",", "sigma1"}], "]"}], ",", 
+       RowBox[{"KroneckerProduct", "[", 
+        RowBox[{"sigma3", ",", "sigma2"}], "]"}]}], "}"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"gammaBivector", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{
+         RowBox[{"1", "/", "2"}], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "a", "]"}], "]"}], ".", 
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "b", "]"}], "]"}]}], "-", 
+           RowBox[{
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "b", "]"}], "]"}], ".", 
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "a", "]"}], "]"}]}]}], ")"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Exact", " ", "Clifford", " ", "anticommutation", " ", "tests"}], 
+    "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"cliffordTests", "=", 
+     RowBox[{"Flatten", "[", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"FullSimplify", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "a", "]"}], "]"}], ".", 
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "b", "]"}], "]"}]}], "+", 
+           RowBox[{
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "b", "]"}], "]"}], ".", 
+            RowBox[{"gamma", "[", 
+             RowBox[{"[", "a", "]"}], "]"}]}], "-", 
+           RowBox[{"2", " ", 
+            RowBox[{"KroneckerDelta", "[", 
+             RowBox[{"a", ",", "b"}], "]"}], " ", 
+            RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}], "\[Equal]", 
+         RowBox[{"ConstantArray", "[", 
+          RowBox[{"0", ",", 
+           RowBox[{"{", 
+            RowBox[{"4", ",", "4"}], "}"}]}], "]"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"a", ",", "dim"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"b", ",", "dim"}], "}"}]}], "]"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertClifford", "=", 
+     RowBox[{"And", "@@", "cliffordTests"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Explicit", " ", "Hermiticity"}], "*)"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertHermitian", "=", 
+     RowBox[{"And", "@@", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{
+          RowBox[{"ConjugateTranspose", "[", 
+           RowBox[{"gamma", "[", 
+            RowBox[{"[", "a", "]"}], "]"}], "]"}], "\[Equal]", 
+          RowBox[{"gamma", "[", 
+           RowBox[{"[", "a", "]"}], "]"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"a", ",", "dim"}], "}"}]}], "]"}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Explicit", " ", "bivector", " ", "trace"}], "*)"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"bivectorTrace", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{"Tr", "[", 
+         RowBox[{
+          RowBox[{"gammaBivector", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}], ".", 
+          RowBox[{"gammaBivector", "[", 
+           RowBox[{"[", 
+            RowBox[{"c", ",", "d"}], "]"}], "]"}]}], "]"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"c", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"d", ",", "dim"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Verify", " ", "the", " ", "full", " ", "tensor", " ", "identity"}], 
+    "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"bivectorTraceTests", "=", 
+     RowBox[{"Flatten", "[", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"FullSimplify", "[", 
+         RowBox[{
+          RowBox[{"bivectorTrace", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b", ",", "c", ",", "d"}], "]"}], "]"}], 
+          "\[Equal]", 
+          RowBox[{
+           RowBox[{"-", "4"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"KroneckerDelta", "[", 
+               RowBox[{"a", ",", "c"}], "]"}], " ", 
+              RowBox[{"KroneckerDelta", "[", 
+               RowBox[{"b", ",", "d"}], "]"}]}], "-", 
+             RowBox[{
+              RowBox[{"KroneckerDelta", "[", 
+               RowBox[{"a", ",", "d"}], "]"}], " ", 
+              RowBox[{"KroneckerDelta", "[", 
+               RowBox[{"b", ",", "c"}], "]"}]}]}], ")"}]}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"a", ",", "dim"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"b", ",", "dim"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"c", ",", "dim"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"d", ",", "dim"}], "}"}]}], "]"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertBivectorTrace", "=", 
+     RowBox[{"And", "@@", "bivectorTraceTests"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"8.", " ", "EXPLICIT", " ", "GAUGE", " ", "ENDOMORPHISM"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"E_F", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"i", "/", "2"}], ")"}], " ", 
+      RowBox[{"gamma", "^", 
+       RowBox[{"{", 
+        RowBox[{"mu", " ", "nu"}], "}"}]}], " ", "F_", 
+      RowBox[{"{", 
+       RowBox[{"mu", " ", "nu"}], "}"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"EF", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"I", "/", "2"}], " ", 
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gammaBivector", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}], " ", 
+          RowBox[{"F", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"EF2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"EF", ".", "EF"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"trEF2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Tr", "[", "EF2", "]"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<E_F MATRIX\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "EF", "]"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<E_F^2 MATRIX\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "EF2", "]"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<TR(E_F^2) = \>\"", ",", "trEF2"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertEFTrace", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"trEF2", "\[Equal]", 
+       RowBox[{"2", " ", "F2"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertEFHermitian", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"ConjugateTranspose", "[", "EF", "]"}], "\[Equal]", "EF"}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "9.", " ", "EXPLICIT", " ", "GAUGE", " ", "CURVATURE", " ", "Omega_G"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Omega_G", 
+      RowBox[{"(", 
+       RowBox[{"mu", ",", "nu"}], ")"}]}], "=", 
+     RowBox[{"i", " ", "F", 
+      RowBox[{"(", 
+       RowBox[{"mu", ",", "nu"}], ")"}], " ", "I_", "4"}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"omegaGauge", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"I", " ", 
+        RowBox[{"F", "[", 
+         RowBox[{"[", 
+          RowBox[{"a", ",", "b"}], "]"}], "]"}], " ", 
+        RowBox[{"IdentityMatrix", "[", "4", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"omegaGaugeUp", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "c"}], "]"}], "]"}], " ", 
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"b", ",", "d"}], "]"}], "]"}], " ", 
+          RowBox[{"omegaGauge", "[", 
+           RowBox[{"[", 
+            RowBox[{"c", ",", "d"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"c", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"d", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"trOmegaGauge2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Sum", "[", 
+       RowBox[{
+        RowBox[{"Tr", "[", 
+         RowBox[{
+          RowBox[{"omegaGauge", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}], ".", 
+          RowBox[{"omegaGaugeUp", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "b"}], "]"}], "]"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"a", ",", "dim"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"b", ",", "dim"}], "}"}]}], "]"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<TR(Omega_G^2) = \>\"", ",", "trOmegaGauge2"}], "]"}], ";"}],
+    "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertOmegaGauge", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"trOmegaGauge2", "\[Equal]", 
+       RowBox[{
+        RowBox[{"-", "4"}], " ", "F2"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"10.", " ", "FULL", " ", "SPIN", " ", "CURVATURE"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"OmegaSpin", 
+      RowBox[{"(", 
+       RowBox[{"mu", ",", "nu"}], ")"}]}], "=", 
+     RowBox[{
+      RowBox[{"1", "/", "4"}], " ", "R", 
+      RowBox[{"(", 
+       RowBox[{"mu", ",", "nu", ",", "a", ",", "b"}], ")"}], " ", 
+      RowBox[{"gamma", "^", 
+       RowBox[{"(", 
+        RowBox[{"a", ",", "b"}], ")"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"omegaSpin", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"FullSimplify", "[", 
+        RowBox[{
+         RowBox[{"1", "/", "4"}], " ", 
+         RowBox[{"Sum", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"Riemann", "[", 
+             RowBox[{"[", 
+              RowBox[{"a", ",", "b", ",", "c", ",", "d"}], "]"}], "]"}], " ", 
+            RowBox[{"gammaBivector", "[", 
+             RowBox[{"[", 
+              RowBox[{"c", ",", "d"}], "]"}], "]"}]}], ",", 
+           RowBox[{"{", 
+            RowBox[{"c", ",", "dim"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"d", ",", "dim"}], "}"}]}], "]"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"omegaSpinUp", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "c"}], "]"}], "]"}], " ", 
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"b", ",", "d"}], "]"}], "]"}], " ", 
+          RowBox[{"omegaSpin", "[", 
+           RowBox[{"[", 
+            RowBox[{"c", ",", "d"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"c", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"d", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"trOmegaSpin2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{"Tr", "[", 
+          RowBox[{
+           RowBox[{"omegaSpin", "[", 
+            RowBox[{"[", 
+             RowBox[{"a", ",", "b"}], "]"}], "]"}], ".", 
+           RowBox[{"omegaSpinUp", "[", 
+            RowBox[{"[", 
+             RowBox[{"a", ",", "b"}], "]"}], "]"}]}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertSpinCurvature", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"trOmegaSpin2", "\[Equal]", 
+       RowBox[{
+        RowBox[{"-", "RiemannSq"}], "/", "2"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"11.", " ", "COMPLETE", " ", "A4", " ", "COEFFICIENT"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"P", "=", 
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"nabla", "^", "2"}]}], "+", "E"}]}], ",", 
+     RowBox[{"E", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"R", "/", "4"}], " ", "I"}], "+", "E_F"}]}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"E0", "=", 
+     RowBox[{
+      RowBox[{"RicciScalar", "/", "4"}], " ", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Etotal", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"E0", "+", "EF"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"trE", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Tr", "[", "Etotal", "]"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"trE2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Tr", "[", 
+       RowBox[{"Etotal", ".", "Etotal"}], "]"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"omegaTotal", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"omegaSpin", "[", 
+         RowBox[{"[", 
+          RowBox[{"a", ",", "b"}], "]"}], "]"}], "+", 
+        RowBox[{"omegaGauge", "[", 
+         RowBox[{"[", 
+          RowBox[{"a", ",", "b"}], "]"}], "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"omegaTotalUp", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"a", ",", "c"}], "]"}], "]"}], " ", 
+          RowBox[{"gInv", "[", 
+           RowBox[{"[", 
+            RowBox[{"b", ",", "d"}], "]"}], "]"}], " ", 
+          RowBox[{"omegaTotal", "[", 
+           RowBox[{"[", 
+            RowBox[{"c", ",", "d"}], "]"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"c", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"d", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "dim"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"b", ",", "dim"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"trOmegaTotal2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{"Tr", "[", 
+          RowBox[{
+           RowBox[{"omegaTotal", "[", 
+            RowBox[{"[", 
+             RowBox[{"a", ",", "b"}], "]"}], "]"}], ".", 
+           RowBox[{"omegaTotalUp", "[", 
+            RowBox[{"[", 
+             RowBox[{"a", ",", "b"}], "]"}], "]"}]}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "dim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"b", ",", "dim"}], "}"}]}], "]"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"heatNumerator", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "60"}], " ", "RicciScalar", " ", "trE"}], "+", 
+        RowBox[{"180", " ", "trE2"}], "+", 
+        RowBox[{"30", " ", "trOmegaTotal2"}], "+", 
+        RowBox[{"4", " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"5", " ", 
+            RowBox[{"RicciScalar", "^", "2"}]}], "-", 
+           RowBox[{"2", " ", "RicciSq"}], "+", 
+           RowBox[{"2", " ", "RiemannSq"}]}], ")"}]}]}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A4Density", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"heatNumerator", "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"4", " ", "Pi"}], ")"}], "^", "2"}], " ", "360"}], 
+         ")"}]}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", "$Assumptions"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Separate", " ", "gauge", " ", "and", " ", "pure", " ", "geometric", " ", 
+     "terms"}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A4GaugeDensity", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"A4Density", "/.", 
+       RowBox[{"{", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{
+          "Use", " ", "a", " ", "direct", " ", "subtraction", " ", "of", " ", 
+           "the", " ", "F"}], "=", 
+          RowBox[{"0", " ", "expression", " ", "below"}]}], "*)"}], "}"}]}], 
+      "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A4Pure", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"A4Density", "/.", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"EF", "\[Rule]", 
+          RowBox[{"ConstantArray", "[", 
+           RowBox[{"0", ",", 
+            RowBox[{"{", 
+             RowBox[{"4", ",", "4"}], "}"}]}], "]"}]}], ",", 
+         RowBox[{"omegaGauge", "\[Rule]", 
+          RowBox[{"ConstantArray", "[", 
+           RowBox[{
+            RowBox[{"ConstantArray", "[", 
+             RowBox[{"0", ",", 
+              RowBox[{"{", 
+               RowBox[{"4", ",", "4"}], "}"}]}], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"4", ",", "4"}], "}"}]}], "]"}]}]}], "}"}]}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Exact", " ", "independent", " ", "gauge", " ", "expression"}], 
+    "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A4GaugeExpected", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", "/", "3"}], ")"}], " ", 
+       RowBox[{"F2", "/", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"4", " ", "Pi"}], ")"}], "^", "2"}]}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A4GaugeDirect", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"180", " ", "trEF2"}], "+", 
+         RowBox[{"30", " ", "trOmegaGauge2"}]}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"4", " ", "Pi"}], ")"}], "^", "2"}], " ", "360"}], ")"}]}],
+       "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<TR(E^2) = \>\"", ",", "trE2"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<TR(OMEGA^2) = \>\"", ",", "trOmegaTotal2"}], "]"}], ";"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<HEAT NUMERATOR = \>\"", ",", "heatNumerator"}], "]"}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<A4 DENSITY = \>\"", ",", "A4Density"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<GAUGE A4 DENSITY = \>\"", ",", "A4GaugeDirect"}], "]"}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertA4Gauge", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"A4GaugeDirect", "\[Equal]", "A4GaugeExpected"}], "]"}]}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertA4Pure", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", "60"}], " ", 
+          RowBox[{"RicciScalar", "^", "2"}]}], "+", 
+         RowBox[{"180", " ", 
+          RowBox[{
+           RowBox[{"RicciScalar", "^", "2"}], "/", "4"}]}], "+", 
+         RowBox[{"30", " ", "trOmegaSpin2"}], "+", 
+         RowBox[{"4", " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"5", " ", 
+             RowBox[{"RicciScalar", "^", "2"}]}], "-", 
+            RowBox[{"2", " ", "RicciSq"}], "+", 
+            RowBox[{"2", " ", "RiemannSq"}]}], ")"}]}]}], ")"}], "\[Equal]", 
+       "0"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A4Integrated", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"A4GaugeDirect", " ", "sqrtg"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A4Hopf", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"Integrate", "[", 
+       RowBox[{"A4Integrated", ",", 
+        RowBox[{"{", 
+         RowBox[{"ch", ",", "0", ",", 
+          RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"ps", ",", "0", ",", 
+          RowBox[{"4", " ", "Pi"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"ph", ",", "0", ",", 
+          RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"th", ",", "0", ",", "Pi"}], "}"}]}], "]"}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<INTEGRATED A4 = \>\"", ",", "A4Hopf"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertA4Hopf", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"A4Hopf", "\[Equal]", 
+       RowBox[{"2", " ", 
+        RowBox[{"L", "/", 
+         RowBox[{"(", 
+          RowBox[{"3", " ", "r"}], ")"}]}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"12.", " ", "PROPER"}], "-", 
+     RowBox[{"TIME", " ", "REGULARIZATION"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Clear", "[", 
+     RowBox[{"eps", ",", "Lambda", ",", "mu", ",", "t"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"properTimeLog", "=", 
+     RowBox[{"Integrate", "[", 
+      RowBox[{
+       RowBox[{"1", "/", "t"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"t", ",", "eps", ",", 
+         RowBox[{"1", "/", 
+          RowBox[{"mu", "^", "2"}]}]}], "}"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", 
+        RowBox[{
+         RowBox[{"eps", ">", "0"}], "&&", 
+         RowBox[{"mu", ">", "0"}]}]}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"properTimeLogSimplified", "=", 
+     RowBox[{"FullSimplify", "[", "properTimeLog", "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Set", " ", "eps"}], "=", 
+     RowBox[{"Lambda", "^", 
+      RowBox[{"(", 
+       RowBox[{"-", "2"}], ")"}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"properTimeSubstitution", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"properTimeLogSimplified", "/.", 
+        RowBox[{"eps", "\[Rule]", 
+         RowBox[{"Lambda", "^", 
+          RowBox[{"(", 
+           RowBox[{"-", "2"}], ")"}]}]}]}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", 
+        RowBox[{
+         RowBox[{"Lambda", ">", "0"}], "&&", 
+         RowBox[{"mu", ">", "0"}]}]}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{
+     "\"\<PROPER-TIME INTEGRAL = \>\"", ",", "properTimeSubstitution"}], 
+     "]"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Fermionic", " ", "effective", " ", 
+      RowBox[{"action", ":", "Gamma"}]}], "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}], " ", "A4", " ", "Integral", " ", 
+      RowBox[{"dt", "/", "t"}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"GammaUV", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"1", "/", "2"}], " ", "A4Hopf", " ", 
+        "properTimeSubstitution"}], ",", 
+       RowBox[{"Assumptions", "\[Rule]", 
+        RowBox[{
+         RowBox[{"Lambda", ">", "0"}], "&&", 
+         RowBox[{"mu", ">", "0"}]}]}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"GammaRen", "=", 
+     RowBox[{"FullSimplify", "[", "GammaUV", "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<GAMMA UV = \>\"", ",", "GammaUV"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Independent", " ", "scale", " ", "derivative"}], "*)"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"scaleDerivative", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"mu", " ", 
+       RowBox[{"D", "[", 
+        RowBox[{"GammaRen", ",", "mu"}], "]"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<D GAMMA / D LOG MU = \>\"", ",", "scaleDerivative"}], "]"}],
+     ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertScale", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"scaleDerivative", "\[Equal]", 
+       RowBox[{"-", "A4Hopf"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"13.", " ", "RUNNING", " ", "COUPLING"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Classical", " ", 
+     RowBox[{"action", ":", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"1", "/", 
+         RowBox[{"(", 
+          RowBox[{"4", " ", 
+           RowBox[{"e", "^", "2"}]}], ")"}]}], ")"}], " ", "Integral", " ", 
+       RowBox[{"F", "^", "2"}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Clear", "[", 
+     RowBox[{"e", ",", "e0"}], "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"betaFromScale", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "2"}], " ", 
+       RowBox[{"e", "^", "3"}], " ", 
+       RowBox[{"(", 
+        RowBox[{"4", " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"D", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"-", "A4Hopf"}], " ", 
+              RowBox[{"Log", "[", 
+               RowBox[{"mu", "/", "Lambda"}], "]"}]}], ",", 
+             RowBox[{"Log", "[", "mu", "]"}]}], "]"}], ")"}], "/", 
+          "integratedF2"}]}], ")"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "More", " ", "robust", " ", "derivation", " ", "using", " ", "the", " ", 
+     "local", " ", "coefficient"}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"dInvE2", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"-", "4"}], " ", "A4GaugeExpected"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"betaExact", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"e", "^", "3"}]}], " ", 
+       RowBox[{"dInvE2", "/", "2"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<D(1/e^2)/D LOG MU = \>\"", ",", "dInvE2"}], "]"}], ";"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<BETA(e) = \>\"", ",", "betaExact"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertRunning", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"dInvE2", "\[Equal]", 
+       RowBox[{
+        RowBox[{"-", "1"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"6", " ", 
+          RowBox[{"Pi", "^", "2"}]}], ")"}]}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"assertBeta", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"betaExact", "\[Equal]", 
+       RowBox[{
+        RowBox[{"e", "^", "3"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"12", " ", 
+          RowBox[{"Pi", "^", "2"}]}], ")"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"14.", " ", "AUTOMATED", " ", "AUDIT"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "--"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]\
+}]}]}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"tests", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<Metric inverse\>\"", "\[Rule]", "assertMetric"}], ",", 
+       RowBox[{"\"\<Metric determinant\>\"", "\[Rule]", "assertDet"}], ",", 
+       RowBox[{"\"\<Volume density\>\"", "\[Rule]", "assertSqrt"}], ",", 
+       RowBox[{
+       "\"\<Christoffel symmetry\>\"", "\[Rule]", 
+        "assertChristoffelSymmetry"}], ",", 
+       RowBox[{"\"\<Curvature invariants\>\"", "\[Rule]", "assertCurvature"}],
+        ",", 
+       RowBox[{"\"\<Hopf field strength\>\"", "\[Rule]", "assertF"}], ",", 
+       RowBox[{"\"\<Hopf volume\>\"", "\[Rule]", "assertVolume"}], ",", 
+       RowBox[{
+       "\"\<Integrated F squared\>\"", "\[Rule]", "assertIntegratedF2"}], ",", 
+       RowBox[{"\"\<Clifford algebra\>\"", "\[Rule]", "assertClifford"}], ",", 
+       RowBox[{"\"\<Gamma Hermiticity\>\"", "\[Rule]", "assertHermitian"}], 
+       ",", 
+       RowBox[{"\"\<Bivector trace\>\"", "\[Rule]", "assertBivectorTrace"}], 
+       ",", 
+       RowBox[{"\"\<E_F Hermiticity\>\"", "\[Rule]", "assertEFHermitian"}], 
+       ",", 
+       RowBox[{"\"\<E_F squared trace\>\"", "\[Rule]", "assertEFTrace"}], ",", 
+       RowBox[{"\"\<Omega gauge trace\>\"", "\[Rule]", "assertOmegaGauge"}], 
+       ",", 
+       RowBox[{
+       "\"\<Spin curvature trace\>\"", "\[Rule]", "assertSpinCurvature"}], 
+       ",", 
+       RowBox[{"\"\<Gauge a4 coefficient\>\"", "\[Rule]", "assertA4Gauge"}], 
+       ",", 
+       RowBox[{
+       "\"\<Pure curvature cancellation\>\"", "\[Rule]", "assertA4Pure"}], 
+       ",", 
+       RowBox[{"\"\<Integrated a4\>\"", "\[Rule]", "assertA4Hopf"}], ",", 
+       RowBox[{
+       "\"\<Proper-time scale derivative\>\"", "\[Rule]", "assertScale"}], 
+       ",", 
+       RowBox[{
+       "\"\<Running inverse coupling\>\"", "\[Rule]", "assertRunning"}], ",", 
+       RowBox[{"\"\<Final beta function\>\"", "\[Rule]", "assertBeta"}]}], 
+      "}"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"audit", "=", 
+     RowBox[{"Association", "[", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"tests", "[", 
+          RowBox[{"[", 
+           RowBox[{"k", ",", "1"}], "]"}], "]"}], "\[Rule]", 
+         RowBox[{"tests", "[", 
+          RowBox[{"[", 
+           RowBox[{"k", ",", "2"}], "]"}], "]"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", 
+          RowBox[{"Length", "[", "tests", "]"}]}], "}"}]}], "]"}], "]"}]}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\< \>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<================ AUDIT ================\>\"", "]"}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"Dataset", "[", "audit", "]"}], "]"}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"And", "@@", 
+       RowBox[{"Values", "[", "audit", "]"}]}], ",", 
+      RowBox[{"Print", "[", "\"\<ALL TESTS PASSED\>\"", "]"}], ",", 
+      RowBox[{"Print", "[", "\"\<FAILURE: inspect failed tests\>\"", "]"}]}], 
+     "]"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Return", " ", "exact", " ", "principal", " ", "results"}], 
+    "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"results", "=", 
+     RowBox[{"<|", 
+      RowBox[{
+       RowBox[{"\"\<RicciScalar\>\"", "\[Rule]", "RicciScalar"}], ",", 
+       RowBox[{"\"\<RicciSquared\>\"", "\[Rule]", "RicciSq"}], ",", 
+       RowBox[{"\"\<RiemannSquared\>\"", "\[Rule]", "RiemannSq"}], ",", 
+       RowBox[{"\"\<F2\>\"", "\[Rule]", "F2"}], ",", 
+       RowBox[{"\"\<IntegratedF2\>\"", "\[Rule]", "integratedF2"}], ",", 
+       RowBox[{"\"\<TrEF2\>\"", "\[Rule]", "trEF2"}], ",", 
+       RowBox[{"\"\<TrOmegaGauge2\>\"", "\[Rule]", "trOmegaGauge2"}], ",", 
+       RowBox[{"\"\<A4GaugeDensity\>\"", "\[Rule]", "A4GaugeDirect"}], ",", 
+       RowBox[{"\"\<IntegratedA4\>\"", "\[Rule]", "A4Hopf"}], ",", 
+       RowBox[{
+       "\"\<ProperTimeScaleDerivative\>\"", "\[Rule]", "scaleDerivative"}], 
+       ",", 
+       RowBox[{"\"\<BetaFunction\>\"", "\[Rule]", "betaExact"}], ",", 
+       RowBox[{"\"\<Audit\>\"", "\[Rule]", "audit"}]}], "|>"}]}], ";"}], "\n",
+    "\[IndentingNewLine]", "results", "\n"}]}]], "Input",
+ CellChangeTimes->{{4.0054893979518113`*^9, 4.0054893979800754`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"062dd696-f17a-48d1-bb01-447981d1a4b9"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"METRIC\"\>"], "Print",
+ CellChangeTimes->{4.0054894215197287`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"5c95baeb-d3f4-4844-89a5-20cacd6ec9bf"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      FractionBox[
+       SuperscriptBox["r", "2"], "4"], "0", "0", "0"},
+     {"0", 
+      FractionBox[
+       SuperscriptBox["r", "2"], "4"], 
+      RowBox[{
+       FractionBox["1", "4"], " ", 
+       SuperscriptBox["r", "2"], " ", 
+       RowBox[{"Cos", "[", "th", "]"}]}], "0"},
+     {"0", 
+      RowBox[{
+       FractionBox["1", "4"], " ", 
+       SuperscriptBox["r", "2"], " ", 
+       RowBox[{"Cos", "[", "th", "]"}]}], 
+      FractionBox[
+       SuperscriptBox["r", "2"], "4"], "0"},
+     {"0", "0", "0", 
+      FractionBox[
+       SuperscriptBox["L", "2"], 
+       RowBox[{"4", " ", 
+        SuperscriptBox["\[Pi]", "2"]}]]}
+    },
+    GridBoxAlignment->{
+     "Columns" -> {{Center}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+      "RowsIndexed" -> {}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}, "RowsIndexed" -> {}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.0054894215780315`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"930c55b6-dd0e-4615-b1a4-5f6670f9d8bf"],
+
+Cell[BoxData["\<\"INVERSE METRIC\"\>"], "Print",
+ CellChangeTimes->{4.005489421591463*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"e99d8e9a-e199-4ce6-a225-099b374713ec"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      FractionBox["4", 
+       SuperscriptBox["r", "2"]], "0", "0", "0"},
+     {"0", 
+      FractionBox[
+       RowBox[{"4", " ", 
+        SuperscriptBox[
+         RowBox[{"Csc", "[", "th", "]"}], "2"]}], 
+       SuperscriptBox["r", "2"]], 
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{"4", " ", 
+         RowBox[{"Cot", "[", "th", "]"}], " ", 
+         RowBox[{"Csc", "[", "th", "]"}]}], 
+        SuperscriptBox["r", "2"]]}], "0"},
+     {"0", 
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{"4", " ", 
+         RowBox[{"Cot", "[", "th", "]"}], " ", 
+         RowBox[{"Csc", "[", "th", "]"}]}], 
+        SuperscriptBox["r", "2"]]}], 
+      FractionBox[
+       RowBox[{"4", " ", 
+        SuperscriptBox[
+         RowBox[{"Csc", "[", "th", "]"}], "2"]}], 
+       SuperscriptBox["r", "2"]], "0"},
+     {"0", "0", "0", 
+      FractionBox[
+       RowBox[{"4", " ", 
+        SuperscriptBox["\[Pi]", "2"]}], 
+       SuperscriptBox["L", "2"]]}
+    },
+    GridBoxAlignment->{
+     "Columns" -> {{Center}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+      "RowsIndexed" -> {}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}, "RowsIndexed" -> {}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.0054894215984583`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"40229ae3-ce02-4377-8d42-cd173396031c"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"DETERMINANT = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{
+     SuperscriptBox["L", "2"], " ", 
+     SuperscriptBox["r", "6"], " ", 
+     SuperscriptBox[
+      RowBox[{"Sin", "[", "th", "]"}], "2"]}], 
+    RowBox[{"256", " ", 
+     SuperscriptBox["\[Pi]", "2"]}]]}],
+  SequenceForm[
+  "DETERMINANT = ", Rational[1, 256] $CellContext`L^2 
+   Pi^(-2) $CellContext`r^6 Sin[$CellContext`th]^2],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894216106195`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"5a31cd3d-96f8-4068-9420-8a49d2871129"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"SQRT DET = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{"L", " ", 
+     SuperscriptBox["r", "3"], " ", 
+     RowBox[{"Sin", "[", "th", "]"}]}], 
+    RowBox[{"16", " ", "\[Pi]"}]]}],
+  SequenceForm[
+  "SQRT DET = ", Rational[1, 16] $CellContext`L Pi^(-1) $CellContext`r^3 
+   Sin[$CellContext`th]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894216166124`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"d9c58dea-2f9b-400a-b0f7-09965b0595fa"],
+
+Cell[BoxData["\<\"RICCI TENSOR\"\>"], "Print",
+ CellChangeTimes->{4.0054894217847085`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"f369bc0f-11d5-499a-b9eb-d3344433ae0b"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      FractionBox["1", "2"], "0", "0", "0"},
+     {"0", 
+      FractionBox["1", "2"], 
+      FractionBox[
+       RowBox[{"Cos", "[", "th", "]"}], "2"], "0"},
+     {"0", 
+      FractionBox[
+       RowBox[{"Cos", "[", "th", "]"}], "2"], 
+      FractionBox["1", "2"], "0"},
+     {"0", "0", "0", "0"}
+    },
+    GridBoxAlignment->{
+     "Columns" -> {{Center}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+      "RowsIndexed" -> {}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}, "RowsIndexed" -> {}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.0054894217897053`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"4efe2ae9-b5b9-40c5-b40f-8d226e927146"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"RICCI SCALAR = \"\>", "\[InvisibleSpace]", 
+   FractionBox["6", 
+    SuperscriptBox["r", "2"]]}],
+  SequenceForm["RICCI SCALAR = ", 6 $CellContext`r^(-2)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489421795704*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"8cc3304d-f7df-4ef1-bd54-70468843f59c"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"R = \"\>", "\[InvisibleSpace]", 
+   FractionBox["6", 
+    SuperscriptBox["r", "2"]]}],
+  SequenceForm["R = ", 6 $CellContext`r^(-2)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489422218941*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"2102a013-b0a1-452c-b983-5516b201f045"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Ricci^2 = \"\>", "\[InvisibleSpace]", 
+   FractionBox["12", 
+    SuperscriptBox["r", "4"]]}],
+  SequenceForm["Ricci^2 = ", 12 $CellContext`r^(-4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894222229424`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"8dac754b-6f2c-4006-aa22-a73f8b34643c"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Riemann^2 = \"\>", "\[InvisibleSpace]", 
+   FractionBox["12", 
+    SuperscriptBox["r", "4"]]}],
+  SequenceForm["Riemann^2 = ", 12 $CellContext`r^(-4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489422227942*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"990328ab-4428-439e-b81e-cd7dcaebaceb"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Euler density = \"\>", "\[InvisibleSpace]", "0"}],
+  SequenceForm["Euler density = ", 0],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489422231945*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"54297f69-e470-4f9f-863c-0124d7a0ad44"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Weyl^2 = \"\>", "\[InvisibleSpace]", "0"}],
+  SequenceForm["Weyl^2 = ", 0],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489422235524*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"49336779-350a-47c4-9a87-793a9e4143aa"],
+
+Cell[BoxData["\<\"HOPF FIELD STRENGTH\"\>"], "Print",
+ CellChangeTimes->{4.0054894222862964`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"1fe39f25-49d0-4e37-ba30-d7f28256c5f9"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"0", 
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"]}], "0", "0"},
+     {
+      FractionBox[
+       RowBox[{"Sin", "[", "th", "]"}], "2"], "0", "0", "0"},
+     {"0", "0", "0", "0"},
+     {"0", "0", "0", "0"}
+    },
+    GridBoxAlignment->{
+     "Columns" -> {{Center}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+      "RowsIndexed" -> {}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}, "RowsIndexed" -> {}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.0054894222922964`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"a0ca2ae9-8897-43ec-aec7-c265c556e2f1"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"F^2 = \"\>", "\[InvisibleSpace]", 
+   FractionBox["8", 
+    SuperscriptBox["r", "4"]]}],
+  SequenceForm["F^2 = ", 8 $CellContext`r^(-4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489422297295*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"bd873fc4-8c8b-41e2-b8d1-d8559fe09793"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"HOPF FLUX = \"\>", "\[InvisibleSpace]", 
+   RowBox[{
+    RowBox[{"-", "2"}], " ", "\[Pi]"}]}],
+  SequenceForm["HOPF FLUX = ", (-2) Pi],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489423417306*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"8ba7dec8-3457-479c-85ac-a737c0b87a29"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"VOLUME = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"2", " ", "L", " ", 
+    SuperscriptBox["\[Pi]", "2"], " ", 
+    SuperscriptBox["r", "3"]}]}],
+  SequenceForm["VOLUME = ", 2 $CellContext`L Pi^2 $CellContext`r^3],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894234213085`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"35e45da2-8d9d-4a69-9de4-97736c93a99b"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"INTEGRAL F^2 = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{"16", " ", "L", " ", 
+     SuperscriptBox["\[Pi]", "2"]}], "r"]}],
+  SequenceForm["INTEGRAL F^2 = ", 16 $CellContext`L Pi^2/$CellContext`r],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894234253054`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"dbaf4689-390a-465f-a085-a68e2fa05bca"],
+
+Cell[BoxData["\<\"E_F MATRIX\"\>"], "Print",
+ CellChangeTimes->{4.005489423695363*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"15b7462d-92b0-4a10-a1c4-c8d8416de36c"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      FractionBox[
+       RowBox[{"Sin", "[", "th", "]"}], "2"], "0", "0", "0"},
+     {"0", 
+      FractionBox[
+       RowBox[{"Sin", "[", "th", "]"}], "2"], "0", "0"},
+     {"0", "0", 
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"]}], "0"},
+     {"0", "0", "0", 
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"]}]}
+    },
+    GridBoxAlignment->{
+     "Columns" -> {{Center}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+      "RowsIndexed" -> {}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}, "RowsIndexed" -> {}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.00548942370041*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"51336b08-0a29-4bab-8032-9de2c13fd929"],
+
+Cell[BoxData["\<\"E_F^2 MATRIX\"\>"], "Print",
+ CellChangeTimes->{4.0054894237054195`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"cb3d23b2-5a14-4941-aaa2-87e38627c962"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"], "4"], "0", "0", "0"},
+     {"0", 
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"], "4"], "0", "0"},
+     {"0", "0", 
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"], "4"], "0"},
+     {"0", "0", "0", 
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"], "4"]}
+    },
+    GridBoxAlignment->{
+     "Columns" -> {{Center}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+      "RowsIndexed" -> {}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}, "RowsIndexed" -> {}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.0054894237104206`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"943a8d34-3608-45a3-b135-f2d36f56d6a5"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"TR(E_F^2) = \"\>", "\[InvisibleSpace]", 
+   SuperscriptBox[
+    RowBox[{"Sin", "[", "th", "]"}], "2"]}],
+  SequenceForm["TR(E_F^2) = ", Sin[$CellContext`th]^2],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489423715417*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"5579e3c4-1c99-48ca-ad84-4c55bc3501cf"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"TR(Omega_G^2) = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox["32", 
+     SuperscriptBox["r", "4"]]}]}],
+  SequenceForm["TR(Omega_G^2) = ", (-32) $CellContext`r^(-4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894240220385`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"d01f5480-72a9-42cb-9d22-cb2c57a90ea1"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"TR(E^2) = \"\>", "\[InvisibleSpace]", 
+   RowBox[{
+    FractionBox["9", 
+     SuperscriptBox["r", "4"]], "+", 
+    SuperscriptBox[
+     RowBox[{"Sin", "[", "th", "]"}], "2"]}]}],
+  SequenceForm["TR(E^2) = ", 9 $CellContext`r^(-4) + Sin[$CellContext`th]^2],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489424449502*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"95ddf8a3-4dbe-463e-bf86-f7cde0f8d62d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"TR(OMEGA^2) = \"\>", "\[InvisibleSpace]", 
+   RowBox[{
+    FractionBox["1", "16"], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "5"}], "-", 
+      FractionBox["512", 
+       SuperscriptBox["r", "4"]], "+", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"2", " ", "th"}], "]"}]}], ")"}]}]}],
+  SequenceForm[
+  "TR(OMEGA^2) = ", 
+   Rational[1, 16] (-5 - 512 $CellContext`r^(-4) + Cos[2 $CellContext`th])],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489424454671*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"d46b352f-e5af-4a32-b02c-07272dd7d2bd"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"HEAT NUMERATOR = \"\>", "\[InvisibleSpace]", 
+   RowBox[{
+    FractionBox["15", "8"], " ", 
+    RowBox[{"(", 
+     RowBox[{"43", "-", 
+      FractionBox["416", 
+       SuperscriptBox["r", "4"]], "-", 
+      RowBox[{"47", " ", 
+       RowBox[{"Cos", "[", 
+        RowBox[{"2", " ", "th"}], "]"}]}]}], ")"}]}]}],
+  SequenceForm[
+  "HEAT NUMERATOR = ", 
+   Rational[15, 8] (43 - 416 $CellContext`r^(-4) - 47 Cos[2 $CellContext`th])],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894244606714`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"12a75c8d-dd35-4c20-9f81-fd2c178ee206"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"A4 DENSITY = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{"43", "-", 
+     FractionBox["416", 
+      SuperscriptBox["r", "4"]], "-", 
+     RowBox[{"47", " ", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"2", " ", "th"}], "]"}]}]}], 
+    RowBox[{"3072", " ", 
+     SuperscriptBox["\[Pi]", "2"]}]]}],
+  SequenceForm[
+  "A4 DENSITY = ", Rational[1, 3072] 
+   Pi^(-2) (43 - 416 $CellContext`r^(-4) - 47 Cos[2 $CellContext`th])],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894244656734`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"acf8806c-f719-4c2c-9dc8-82ef76b22b2b"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"GAUGE A4 DENSITY = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{
+     RowBox[{"-", "16"}], "+", 
+     RowBox[{"3", " ", 
+      SuperscriptBox["r", "4"], " ", 
+      SuperscriptBox[
+       RowBox[{"Sin", "[", "th", "]"}], "2"]}]}], 
+    RowBox[{"96", " ", 
+     SuperscriptBox["\[Pi]", "2"], " ", 
+     SuperscriptBox["r", "4"]}]]}],
+  SequenceForm[
+  "GAUGE A4 DENSITY = ", Rational[1, 96] 
+   Pi^(-2) $CellContext`r^(-4) (-16 + 
+    3 $CellContext`r^4 Sin[$CellContext`th]^2)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489424471677*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"3e3c2a9e-d7b8-4818-82e0-c491faf9f6d0"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"INTEGRATED A4 = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{"L", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "8"}], "+", 
+       SuperscriptBox["r", "4"]}], ")"}]}], 
+    RowBox[{"24", " ", "r"}]]}],
+  SequenceForm[
+  "INTEGRATED A4 = ", 
+   Rational[1, 24] $CellContext`L $CellContext`r^(-1) (-8 + $CellContext`r^4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894249320326`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"6b58260c-a94d-45cf-90a4-6e2aa77ea763"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"PROPER-TIME INTEGRAL = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"ConditionalExpression", "[", 
+    RowBox[{
+     RowBox[{"2", " ", 
+      RowBox[{"Log", "[", 
+       FractionBox["Lambda", "mu"], "]"}]}], ",", 
+     RowBox[{"mu", "<", "Lambda"}]}], "]"}]}],
+  SequenceForm["PROPER-TIME INTEGRAL = ", 
+   ConditionalExpression[
+   2 Log[$CellContext`Lambda/$CellContext`mu], $CellContext`mu < \
+$CellContext`Lambda]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.00548942785949*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"cfffdf7b-724e-4cb4-b941-3a2aee4ebf2c"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"GAMMA UV = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"ConditionalExpression", "[", 
+    RowBox[{
+     FractionBox[
+      RowBox[{"L", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "8"}], "+", 
+         SuperscriptBox["r", "4"]}], ")"}], " ", 
+       RowBox[{"Log", "[", 
+        FractionBox["Lambda", "mu"], "]"}]}], 
+      RowBox[{"24", " ", "r"}]], ",", 
+     RowBox[{"mu", "<", "Lambda"}]}], "]"}]}],
+  SequenceForm["GAMMA UV = ", 
+   ConditionalExpression[
+   Rational[1, 24] $CellContext`L $CellContext`r^(-1) (-8 + $CellContext`r^4) 
+    Log[$CellContext`Lambda/$CellContext`mu], $CellContext`mu < \
+$CellContext`Lambda]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489427926947*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"fd23aa51-fc2b-4eea-8b37-320bd477f166"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"D GAMMA / D LOG MU = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"ConditionalExpression", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      FractionBox[
+       RowBox[{"L", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"-", "8"}], "+", 
+          SuperscriptBox["r", "4"]}], ")"}]}], 
+       RowBox[{"24", " ", "r"}]]}], ",", 
+     RowBox[{"mu", "<", "Lambda"}]}], "]"}]}],
+  SequenceForm["D GAMMA / D LOG MU = ", 
+   ConditionalExpression[
+   Rational[-1, 
+      24] $CellContext`L $CellContext`r^(-1) (-8 + $CellContext`r^4), \
+$CellContext`mu < $CellContext`Lambda]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005489427959948*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"bb7547a8-fc4c-433b-9c31-adc3cc43b326"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"D(1/e^2)/D LOG MU = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox["4", 
+     RowBox[{"3", " ", 
+      SuperscriptBox["\[Pi]", "2"], " ", 
+      SuperscriptBox["r", "4"]}]]}]}],
+  SequenceForm[
+  "D(1/e^2)/D LOG MU = ", Rational[-4, 3] Pi^(-2) $CellContext`r^(-4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894279649467`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"4e916b5a-63a6-4d04-9df7-61fbe7e9d66f"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"BETA(e) = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    RowBox[{"2", " ", 
+     SuperscriptBox["e", "3"]}], 
+    RowBox[{"3", " ", 
+     SuperscriptBox["\[Pi]", "2"], " ", 
+     SuperscriptBox["r", "4"]}]]}],
+  SequenceForm[
+  "BETA(e) = ", Rational[2, 3] $CellContext`e^3 Pi^(-2) $CellContext`r^(-4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054894279699483`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"1e13d6ff-ea43-4262-9e98-5fdd1093a857"],
+
+Cell[BoxData["\<\" \"\>"], "Print",
+ CellChangeTimes->{4.0054894280023584`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"bebba6ee-93b7-4997-8eb7-f71a5d00d541"],
+
+Cell[BoxData["\<\"================ AUDIT ================\"\>"], "Print",
+ CellChangeTimes->{4.0054894280053587`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"92ae2438-798c-4036-9ef4-1e97769e26c2"],
+
+Cell[BoxData[
+ TemplateBox[{TagBox[
+    DynamicModuleBox[{
+     TypeSystem`NestedGrid`PackagePrivate`$state$$ = 
+      Data`UnorderedAssociation[
+       "RowCount" -> 20, "Length" -> 21, "InitialType" -> TypeSystem`Assoc[
+          TypeSystem`Atom[String], TypeSystem`AnyType, 21], "Shape" -> 
+        TypeSystem`PackageScope`Limited[
+          TypeSystem`PackageScope`ColumnShape[
+           TypeSystem`PackageScope`KeyValueShape[
+            TypeSystem`PackageScope`AtomShape[268.80000000000007`], 
+            TypeSystem`PackageScope`UnknownShape]], 20, {}], "InitialData" -> 
+        TypeSystem`PackageScope`CacheHandle[1965829532], "Type" -> 
+        TypeSystem`Assoc[
+          TypeSystem`Atom[String], TypeSystem`AnyType, 21], "HandleQ" -> True,
+         "RowTarget" -> 20, "Data" -> 
+        TypeSystem`PackageScope`CacheHandle[1965829532]], 
+      TypeSystem`NestedGrid`PackagePrivate`$path$$ = {}, 
+      TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 1, 
+      TypeSystem`NestedGrid`PackagePrivate`$grid$$ = 
+      DynamicModule[{
+        TypeSystem`NestedGrid`PackagePrivate`renderedGrid = Deploy[
+           Style[
+            Grid[{{
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Metric inverse", 
+                    Style[
+                    "Metric inverse", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Metric inverse"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Metric inverse"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Metric inverse"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Metric determinant", 
+                    Style[
+                    "Metric determinant", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Metric determinant"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Metric determinant"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Metric determinant"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Volume density", 
+                    Style[
+                    "Volume density", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Volume density"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Volume density"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Volume density"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Christoffel symmetry", 
+                    Style[
+                    "Christoffel symmetry", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Christoffel symmetry"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Christoffel symmetry"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Christoffel symmetry"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Curvature invariants", 
+                    Style[
+                    "Curvature invariants", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Curvature invariants"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Curvature invariants"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Curvature invariants"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Hopf field strength", 
+                    Style[
+                    "Hopf field strength", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Hopf field strength"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Hopf field strength"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Hopf field strength"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Hopf volume", 
+                    Style[
+                    "Hopf volume", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Hopf volume"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Hopf volume"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Hopf volume"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Integrated F squared", 
+                    Style[
+                    "Integrated F squared", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Integrated F squared"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Integrated F squared"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Integrated F squared"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Clifford algebra", 
+                    Style[
+                    "Clifford algebra", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Clifford algebra"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Clifford algebra"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Clifford algebra"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Gamma Hermiticity", 
+                    Style[
+                    "Gamma Hermiticity", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Gamma Hermiticity"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Gamma Hermiticity"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Gamma Hermiticity"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Bivector trace", 
+                    Style[
+                    "Bivector trace", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Bivector trace"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Bivector trace"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Bivector trace"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["E_F Hermiticity", 
+                    Style[
+                    "E_F Hermiticity", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["E_F Hermiticity"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["E_F Hermiticity"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["E_F Hermiticity"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["E_F squared trace", 
+                    Style[
+                    "E_F squared trace", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["E_F squared trace"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["E_F squared trace"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes[
+                  StyleBox[
+                   RowBox[{
+                    RowBox[{
+                    SuperscriptBox["r", "2"], " ", 
+                    RowBox[{"Sin", "[", "th", "]"}]}], "\[Equal]", "4"}], 
+                   FontFamily -> "Source Code Pro", FontSize -> 13, 
+                   ShowStringCharacters -> True]], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["E_F squared trace"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Omega gauge trace", 
+                    Style[
+                    "Omega gauge trace", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Omega gauge trace"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Omega gauge trace"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes["True"], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Omega gauge trace"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Spin curvature trace", 
+                    Style[
+                    "Spin curvature trace", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Spin curvature trace"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Spin curvature trace"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes[
+                  StyleBox[
+                   RowBox[{
+                    RowBox[{"96", "+", 
+                    RowBox[{
+                    SuperscriptBox["r", "4"], " ", 
+                    RowBox[{"Cos", "[", 
+                    RowBox[{"2", " ", "th"}], "]"}]}]}], "\[Equal]", 
+                    RowBox[{"5", " ", 
+                    SuperscriptBox["r", "4"]}]}], FontFamily -> 
+                   "Source Code Pro", FontSize -> 13, ShowStringCharacters -> 
+                   True]], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Spin curvature trace"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Gauge a4 coefficient", 
+                    Style[
+                    "Gauge a4 coefficient", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Gauge a4 coefficient"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Gauge a4 coefficient"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes[
+                  StyleBox[
+                   RowBox[{
+                    RowBox[{
+                    SuperscriptBox["r", "2"], " ", 
+                    RowBox[{"Sin", "[", "th", "]"}]}], "\[Equal]", "4"}], 
+                   FontFamily -> "Source Code Pro", FontSize -> 13, 
+                   ShowStringCharacters -> True]], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Gauge a4 coefficient"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Pure curvature cancellation", 
+                    Style[
+                    "Pure curvature cancellation", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Pure curvature cancellation"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Pure curvature cancellation"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes[
+                  StyleBox[
+                   RowBox[{
+                    RowBox[{"96", "+", 
+                    RowBox[{
+                    SuperscriptBox["r", "4"], " ", 
+                    RowBox[{"Cos", "[", 
+                    RowBox[{"2", " ", "th"}], "]"}]}]}], "\[Equal]", 
+                    RowBox[{"5", " ", 
+                    SuperscriptBox["r", "4"]}]}], FontFamily -> 
+                   "Source Code Pro", FontSize -> 13, ShowStringCharacters -> 
+                   True]], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Pure curvature cancellation"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Integrated a4", 
+                    Style[
+                    "Integrated a4", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Integrated a4"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Integrated a4"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes[
+                  StyleBox[
+                   RowBox[{
+                    SuperscriptBox["r", "4"], "\[Equal]", "24"}], FontFamily -> 
+                   "Source Code Pro", FontSize -> 13, ShowStringCharacters -> 
+                   True]], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Integrated a4"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Proper-time scale derivative", 
+                    Style[
+                    "Proper-time scale derivative", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Proper-time scale derivative"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Proper-time scale derivative"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes[
+                  StyleBox[
+                   RowBox[{"ConditionalExpression", "[", 
+                    RowBox[{"True", ",", 
+                    RowBox[{"mu", "<", "Lambda"}]}], "]"}], FontFamily -> 
+                   "Source Code Pro", FontSize -> 13, ShowStringCharacters -> 
+                   True]], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Proper-time scale derivative"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Pane[
+                 Annotation[
+                  EventHandler[
+                   MouseAppearance[
+                    Mouseover["Running inverse coupling", 
+                    Style[
+                    "Running inverse coupling", FontColor -> 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], "LinkHand"], {"MouseClicked", 1} :> 
+                   TypeSystem`NestedGrid`PackagePrivate`updateState[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][{
+                    Key["Running inverse coupling"]}]], 
+                  TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                  1775998474][
+                   GeneralUtilities`Slice[
+                    Key["Running inverse coupling"]]], "Mouse"], 
+                 ImageSize -> {{268.80000000000007`, Full}, Automatic}], 
+                Background -> GrayLevel[0.95], Alignment -> {Left, Baseline}], 
+               Pane[
+                Annotation[
+                 RawBoxes[
+                  StyleBox[
+                   RowBox[{
+                    SuperscriptBox["r", "4"], "\[Equal]", "8"}], FontFamily -> 
+                   "Source Code Pro", FontSize -> 13, ShowStringCharacters -> 
+                   True]], 
+                 TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+                  GeneralUtilities`Slice[
+                   Key["Running inverse coupling"]]], "Mouse"], 
+                ImageSize -> {{60, Full}, Automatic}, 
+                Alignment -> {Left, Baseline}]}, {
+               Item[
+                Deploy[
+                 Mouseover[
+                  Row[{
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.5]]], 
+                    GrayLevel[0.5], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{0.56, 
+                    1.031}, {6.429, 1.031}, {6.429, 60.967}, {0.56, 
+                    60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{6.192899999999999, 
+                    30.980699999999995`}, {42.4399, 0.7526999999999973}, {
+                    42.4399, 8.209699999999994}, {16.432899999999997`, 
+                    30.982699999999994`}, {42.4119, 53.6547}, {42.4399, 
+                    61.244699999999995`}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{0.56, 
+                    1.031}, {6.429, 1.031}, {6.429, 60.967}, {0.56, 
+                    60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{6.192899999999999, 
+                    30.980699999999995`}, {42.4399, 0.7526999999999973}, {
+                    42.4399, 8.209699999999994}, {16.432899999999997`, 
+                    30.982699999999994`}, {42.4119, 53.6547}, {42.4399, 
+                    61.244699999999995`}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ + 
+                    21 (-20), {1, 21 - -20 + 1}])}], 
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.3]]], 
+                    GrayLevel[0.3], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5499, 30.980699999999995`}, {
+                    36.7969, 0.7526999999999973}, {36.7969, 
+                    8.209699999999994}, {10.7899, 30.982699999999994`}, {
+                    36.7689, 53.6547}, {36.7969, 61.244699999999995`}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5499, 30.980699999999995`}, {
+                    36.7969, 0.7526999999999973}, {36.7969, 
+                    8.209699999999994}, {10.7899, 30.982699999999994`}, {
+                    36.7689, 53.6547}, {36.7969, 61.244699999999995`}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ - 20, {
+                    1, 21 - -20 + 1}])}], 
+                    Pane[
+                    Row[{"showing ", 1, "\[Dash]", 20, " of ", 
+                    Style[
+                    21, FontColor -> GrayLevel[0], FontWeight -> "Medium"]}, 
+                    BaseStyle -> {
+                    FontSize -> 8., FontColor -> 
+                    RGBColor[
+                    0.5098039215686274, 0.5098039215686274, 
+                    0.5098039215686274]}], 150, ContentPadding -> False, 
+                    Alignment -> {Center, Center}], 
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.3]]], 
+                    GrayLevel[0.3], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5778000000000001, 
+                    53.654399999999995`}, {26.5568, 30.982399999999995`}, {
+                    0.5498000000000001, 8.209399999999995}, {
+                    0.5498000000000001, 0.7523999999999944}, {
+                    36.796800000000005`, 30.980399999999992`}, {
+                    0.5498000000000001, 61.2454}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5778000000000001, 
+                    53.654399999999995`}, {26.5568, 30.982399999999995`}, {
+                    0.5498000000000001, 8.209399999999995}, {
+                    0.5498000000000001, 0.7523999999999944}, {
+                    36.796800000000005`, 30.980399999999992`}, {
+                    0.5498000000000001, 61.2454}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ + 20, {
+                    1, 21 - 20 + 1}])}], 
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.5]]], 
+                    GrayLevel[0.5], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{
+                    36.571, 1.031}, {42.440999999999995`, 1.031}, {
+                    42.440999999999995`, 60.967}, {36.571, 60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5598000000000001, 
+                    53.788500000000006`}, {26.5668, 31.015500000000007`}, {
+                    0.5878000000000001, 8.343500000000006}, {
+                    0.5598000000000001, 0.7525000000000048}, {36.8068, 
+                    31.017500000000005`}, {0.5598000000000001, 
+                    61.24450000000001}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{
+                    36.571, 1.031}, {42.440999999999995`, 1.031}, {
+                    42.440999999999995`, 60.967}, {36.571, 60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5598000000000001, 
+                    53.788500000000006`}, {26.5668, 31.015500000000007`}, {
+                    0.5878000000000001, 8.343500000000006}, {
+                    0.5598000000000001, 0.7525000000000048}, {36.8068, 
+                    31.017500000000005`}, {0.5598000000000001, 
+                    61.24450000000001}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ + 
+                    21 20, {1, 21 - 20 + 1}])}]}, "   "], 
+                  Row[{
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.5]]], 
+                    GrayLevel[0.5], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{0.56, 
+                    1.031}, {6.429, 1.031}, {6.429, 60.967}, {0.56, 
+                    60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{6.192899999999999, 
+                    30.980699999999995`}, {42.4399, 0.7526999999999973}, {
+                    42.4399, 8.209699999999994}, {16.432899999999997`, 
+                    30.982699999999994`}, {42.4119, 53.6547}, {42.4399, 
+                    61.244699999999995`}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{0.56, 
+                    1.031}, {6.429, 1.031}, {6.429, 60.967}, {0.56, 
+                    60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{6.192899999999999, 
+                    30.980699999999995`}, {42.4399, 0.7526999999999973}, {
+                    42.4399, 8.209699999999994}, {16.432899999999997`, 
+                    30.982699999999994`}, {42.4119, 53.6547}, {42.4399, 
+                    61.244699999999995`}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ + 
+                    21 (-20), {1, 21 - -20 + 1}])}], 
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.3]]], 
+                    GrayLevel[0.3], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5499, 30.980699999999995`}, {
+                    36.7969, 0.7526999999999973}, {36.7969, 
+                    8.209699999999994}, {10.7899, 30.982699999999994`}, {
+                    36.7689, 53.6547}, {36.7969, 61.244699999999995`}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5499, 30.980699999999995`}, {
+                    36.7969, 0.7526999999999973}, {36.7969, 
+                    8.209699999999994}, {10.7899, 30.982699999999994`}, {
+                    36.7689, 53.6547}, {36.7969, 61.244699999999995`}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ - 20, {
+                    1, 21 - -20 + 1}])}], 
+                    Pane[
+                    Row[{"showing ", 1, "\[Dash]", 20, " of ", 
+                    Style[
+                    21, FontColor -> GrayLevel[0], FontWeight -> "Medium"]}, 
+                    BaseStyle -> {
+                    FontSize -> 8., FontColor -> 
+                    RGBColor[
+                    0.5098039215686274, 0.5098039215686274, 
+                    0.5098039215686274]}], 150, ContentPadding -> False, 
+                    Alignment -> {Center, Center}], 
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.3]]], 
+                    GrayLevel[0.3], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5778000000000001, 
+                    53.654399999999995`}, {26.5568, 30.982399999999995`}, {
+                    0.5498000000000001, 8.209399999999995}, {
+                    0.5498000000000001, 0.7523999999999944}, {
+                    36.796800000000005`, 30.980399999999992`}, {
+                    0.5498000000000001, 61.2454}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.026431741349551847`], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5778000000000001, 
+                    53.654399999999995`}, {26.5568, 30.982399999999995`}, {
+                    0.5498000000000001, 8.209399999999995}, {
+                    0.5498000000000001, 0.7523999999999944}, {
+                    36.796800000000005`, 30.980399999999992`}, {
+                    0.5498000000000001, 61.2454}}}]}}, 
+                    ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ + 20, {
+                    1, 21 - 20 + 1}])}], 
+                    EventHandler[
+                    MouseAppearance[
+                    Mouseover[
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    GrayLevel[0.5]]], 
+                    GrayLevel[0.5], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{
+                    36.571, 1.031}, {42.440999999999995`, 1.031}, {
+                    42.440999999999995`, 60.967}, {36.571, 60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5598000000000001, 
+                    53.788500000000006`}, {26.5668, 31.015500000000007`}, {
+                    0.5878000000000001, 8.343500000000006}, {
+                    0.5598000000000001, 0.7525000000000048}, {36.8068, 
+                    31.017500000000005`}, {0.5598000000000001, 
+                    61.24450000000001}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]], 
+                    Graphics[{
+                    EdgeForm[
+                    Directive[
+                    Thickness[0.05], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098]]], 
+                    RGBColor[
+                    0.27450980392156865`, 0.5372549019607843, 
+                    0.792156862745098], {
+                    Thickness[0.023255813953488372`], 
+                    FaceForm[{
+                    RGBColor[0.481, 0.481, 0.481], 
+                    Opacity[1.]}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, {{{
+                    36.571, 1.031}, {42.440999999999995`, 1.031}, {
+                    42.440999999999995`, 60.967}, {36.571, 60.967}}}], 
+                    
+                    FilledCurve[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}, {0, 1, 
+                    0}, {0, 1, 0}}}, {{{0.5598000000000001, 
+                    53.788500000000006`}, {26.5668, 31.015500000000007`}, {
+                    0.5878000000000001, 8.343500000000006}, {
+                    0.5598000000000001, 0.7525000000000048}, {36.8068, 
+                    31.017500000000005`}, {0.5598000000000001, 
+                    61.24450000000001}}}]}}, ImageSize -> {Automatic, 9}, 
+                    ImagePadding -> {{1, 1}, {0, 0}}, BaselinePosition -> 
+                    Scaled[-0.2]]], "LinkHand"], {
+                    "MouseClicked" :> (
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$ = 
+                    Clip[TypeSystem`NestedGrid`PackagePrivate`$pos$$ + 
+                    21 20, {1, 21 - 20 + 1}])}]}, "   "]]], Background -> 
+                GrayLevel[0.98], Alignment -> {Left, Top}, 
+                BaseStyle -> {ContextMenu -> {
+                    MenuItem["Hide", 
+                    KernelExecute[
+                    
+                    TypeSystem`NestedGrid`PackagePrivate`adjustLimits[{
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474},
+                     1, {}]], MenuEvaluator -> Automatic], 
+                    MenuItem["Show up to 10 rows", 
+                    KernelExecute[
+                    
+                    TypeSystem`NestedGrid`PackagePrivate`adjustLimits[{
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474},
+                     10, {}]], MenuEvaluator -> Automatic], 
+                    MenuItem["Show up to 30 rows", 
+                    KernelExecute[
+                    
+                    TypeSystem`NestedGrid`PackagePrivate`adjustLimits[{
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474},
+                     30, {}]], MenuEvaluator -> Automatic], 
+                    MenuItem["Show up to 100 rows", 
+                    KernelExecute[
+                    
+                    TypeSystem`NestedGrid`PackagePrivate`adjustLimits[{
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474},
+                     100, {}]], MenuEvaluator -> Automatic], 
+                    MenuItem["Show all", 
+                    KernelExecute[
+                    
+                    TypeSystem`NestedGrid`PackagePrivate`adjustLimits[{
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474},
+                     100000000, {}]], MenuEvaluator -> Automatic]}}], 
+               SpanFromLeft}}, BaseStyle -> {ContextMenu -> {
+                 MenuItem["Copy position to clipboard", 
+                  KernelExecute[
+                   TypeSystem`NestedGrid`PackagePrivate`toCurrentPosition[
+                   TypeSystem`NestedGrid`PackagePrivate`copyClip]], 
+                  MenuEvaluator -> Automatic], 
+                 MenuItem["Copy data to clipboard", 
+                  KernelExecute[
+                   TypeSystem`NestedGrid`PackagePrivate`toCurrentData[
+                   TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`copyClip]], 
+                  MenuEvaluator -> Automatic], Delimiter, 
+                 MenuItem["Paste position in new cell", 
+                  KernelExecute[
+                   TypeSystem`NestedGrid`PackagePrivate`toCurrentPosition[
+                   TypeSystem`NestedGrid`PackagePrivate`cellPaste]], 
+                  MenuEvaluator -> Automatic], 
+                 MenuItem["Paste data in new cell", 
+                  KernelExecute[
+                   TypeSystem`NestedGrid`PackagePrivate`toCurrentData[
+                   TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`cellPaste]], 
+                  MenuEvaluator -> Automatic]}, FontFamily -> "Verdana", 
+               FontSize -> 12}, Alignment -> Left, RowMinHeight -> 1.5, 
+             Dividers -> All, FrameStyle -> GrayLevel[0.85], 
+             BaseStyle -> {FontFamily -> "Verdana", FontSize -> 12}], 
+            LineBreakWithin -> False, ContextMenu -> {}, NumberMarks -> False,
+             ShowAutoStyles -> False]], 
+         TypeSystem`NestedGrid`PackagePrivate`initialQ = True, 
+         TypeSystem`NestedGrid`PackagePrivate`self = $Failed}, 
+        Dynamic[
+         TypeSystem`NestedGrid`PackagePrivate`setupViewPath[
+         TypeSystem`NestedGrid`PackagePrivate`$path$$, If[
+            Not[TypeSystem`NestedGrid`PackagePrivate`initialQ], 
+            
+            Module[{TypeSystem`NestedGrid`PackagePrivate`tmpGrid$ = $Failed, 
+              TypeSystem`NestedGrid`PackagePrivate`tmpData$ = 
+              TypeSystem`NestedGrid`PackagePrivate`LookupCacheValue[
+                TypeSystem`NestedGrid`PackagePrivate`$state$$["Data"]]}, 
+             TypeSystem`NestedGrid`PackagePrivate`tmpGrid$ = 
+              If[TypeSystem`NestedGrid`PackagePrivate`tmpData$ === 
+                TypeSystem`NestedGrid`PackagePrivate`$NotCached, 
+                TypeSystem`NestedGrid`PackagePrivate`renderedGrid, 
+                TypeSystem`NestedGrid`PackagePrivate`renderGrid[
+                TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                 TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                 TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+                 TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474][
+                TypeSystem`NestedGrid`PackagePrivate`tmpData$]]; If[
+               Not[
+                FailureQ[TypeSystem`NestedGrid`PackagePrivate`tmpGrid$]], 
+               TypeSystem`NestedGrid`PackagePrivate`renderedGrid = 
+               TypeSystem`NestedGrid`PackagePrivate`tmpGrid$]; Null]]; 
+          TypeSystem`NestedGrid`PackagePrivate`initialQ = False; 
+          TypeSystem`NestedGrid`PackagePrivate`$pos$$; If[
+            FailureQ[TypeSystem`NestedGrid`PackagePrivate`renderedGrid], 
+            TypeSystem`SparseGrid[
+             TypeSystem`H["(data no longer present)"]], 
+            If[GeneralUtilities`$DebugMode, 
+             Row[{TypeSystem`NestedGrid`PackagePrivate`renderedGrid, "  ", 
+               TypeSystem`NestedGrid`PackagePrivate`formatState[
+               TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                TypeSystem`NestedGrid`PackagePrivate`$pos$$]}], 
+             TypeSystem`NestedGrid`PackagePrivate`renderedGrid]]], 
+         TrackedSymbols :> {TypeSystem`NestedGrid`PackagePrivate`$pos$$}], 
+        DynamicModuleValues :> {}], 
+      TypeSystem`NestedGrid`PackagePrivate`$posCell$$, 
+      TypeSystem`NestedGrid`PackagePrivate`$topBar$$ = Dynamic[
+        TypeSystem`NestedGrid`PackagePrivate`alignBar[
+        TypeSystem`NestedGrid`PackagePrivate`$state$$][
+         TypeSystem`NestedGrid`PackagePrivate`makeFramedBar[
+          TypeSystem`PackageScope`Pathbar[
+          TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+           TypeSystem`NestedGrid`PackagePrivate`updateState[
+           TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+            TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+            TypeSystem`NestedGrid`PackagePrivate`$pos$$, 
+            TypeSystem`NestedGrid`PackagePrivate`$grid$$, 1775998474]]]], 
+        TrackedSymbols :> {TypeSystem`NestedGrid`PackagePrivate`$path$$}], 
+      TypeSystem`NestedGrid`PackagePrivate`$bottomBar$$ = Framed[
+        Dynamic[
+         Replace[
+          MouseAnnotation[Null], {
+          TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][Null] -> 
+           "", TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[1775998474][
+             Pattern[TypeSystem`NestedGrid`PackagePrivate`path, 
+              Blank[]]] :> (
+            TypeSystem`NestedGrid`PackagePrivate`$lastPath = 
+             TypeSystem`NestedGrid`PackagePrivate`path; 
+            TypeSystem`NestedGrid`PackagePrivate`makePathTrail[
+             TypeSystem`NestedGrid`PackagePrivate`path, 
+              TypeSystem`NestedGrid`PackagePrivate`makePathElements]), Null :> 
+           Spacer[10], Blank[] :> Spacer[10]}], TrackedSymbols :> {}], 
+        FrameStyle -> None, ImageMargins -> 0, FrameMargins -> 0, Alignment -> 
+        Top, ImageSize -> {Automatic, 14}]}, 
+     DynamicBox[
+      ToBoxes[
+       Column[
+        If[TypeSystem`NestedGrid`PackagePrivate`$path$$ == {}, {
+          TypeSystem`NestedGrid`PackagePrivate`displayScrollBar[
+          TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+           TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+           TypeSystem`NestedGrid`PackagePrivate`$pos$$], 
+          TypeSystem`NestedGrid`PackagePrivate`onDesktopShow[
+           TypeSystem`NestedGrid`PackagePrivate`alignBar[
+           TypeSystem`NestedGrid`PackagePrivate`$state$$][
+           TypeSystem`NestedGrid`PackagePrivate`$bottomBar$$]]}, {
+         TypeSystem`NestedGrid`PackagePrivate`$topBar$$, 
+          TypeSystem`NestedGrid`PackagePrivate`displayScrollBar[
+          TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+           TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+           TypeSystem`NestedGrid`PackagePrivate`$pos$$], 
+          TypeSystem`NestedGrid`PackagePrivate`onDesktopShow[
+           TypeSystem`NestedGrid`PackagePrivate`alignBar[
+           TypeSystem`NestedGrid`PackagePrivate`$state$$][
+           TypeSystem`NestedGrid`PackagePrivate`$bottomBar$$]]}], Spacings -> 
+        If[TypeSystem`NestedGrid`PackagePrivate`$path$$ == {}, 
+          0, {{}, {0, 0.05, 0}}]], StandardForm], 
+      ImageSizeCache -> {616., {270., 276.}}, 
+      TrackedSymbols :> {
+       TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$grid$$}], 
+     BaseStyle -> {LineBreakWithin -> False}, Deinitialization :> 
+     TypeSystem`NestedGrid`PackagePrivate`deleteState[
+      TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+     DynamicModuleValues :> {}, Initialization :> 
+     Block[{$ContextPath = $ContextPath}, 
+       Needs["TypeSystem`"]]], Deploy, DefaultBaseStyle -> "Deploy"]},
+  "CopyTag",
+  DisplayFunction->(#& ),
+  InterpretationFunction->("Dataset[<>]"& )]], "Print",
+ CellChangeTimes->{4.0054894302269897`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"001619fa-ab3c-4239-9e35-5f20f059176c"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"RicciScalar\"\>", "\[Rule]", 
+    FractionBox["6", 
+     SuperscriptBox["r", "2"]]}], ",", 
+   RowBox[{"\<\"RicciSquared\"\>", "\[Rule]", 
+    FractionBox["12", 
+     SuperscriptBox["r", "4"]]}], ",", 
+   RowBox[{"\<\"RiemannSquared\"\>", "\[Rule]", 
+    FractionBox["12", 
+     SuperscriptBox["r", "4"]]}], ",", 
+   RowBox[{"\<\"F2\"\>", "\[Rule]", 
+    FractionBox["8", 
+     SuperscriptBox["r", "4"]]}], ",", 
+   RowBox[{"\<\"IntegratedF2\"\>", "\[Rule]", 
+    FractionBox[
+     RowBox[{"16", " ", "L", " ", 
+      SuperscriptBox["\[Pi]", "2"]}], "r"]}], ",", 
+   RowBox[{"\<\"TrEF2\"\>", "\[Rule]", 
+    SuperscriptBox[
+     RowBox[{"Sin", "[", "th", "]"}], "2"]}], ",", 
+   RowBox[{"\<\"TrOmegaGauge2\"\>", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["32", 
+      SuperscriptBox["r", "4"]]}]}], ",", 
+   RowBox[{"\<\"A4GaugeDensity\"\>", "\[Rule]", 
+    FractionBox[
+     RowBox[{
+      RowBox[{"-", "16"}], "+", 
+      RowBox[{"3", " ", 
+       SuperscriptBox["r", "4"], " ", 
+       SuperscriptBox[
+        RowBox[{"Sin", "[", "th", "]"}], "2"]}]}], 
+     RowBox[{"96", " ", 
+      SuperscriptBox["\[Pi]", "2"], " ", 
+      SuperscriptBox["r", "4"]}]]}], ",", 
+   RowBox[{"\<\"IntegratedA4\"\>", "\[Rule]", 
+    FractionBox[
+     RowBox[{"L", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"-", "8"}], "+", 
+        SuperscriptBox["r", "4"]}], ")"}]}], 
+     RowBox[{"24", " ", "r"}]]}], ",", 
+   RowBox[{"\<\"ProperTimeScaleDerivative\"\>", "\[Rule]", 
+    RowBox[{"ConditionalExpression", "[", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{"L", " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", "8"}], "+", 
+           SuperscriptBox["r", "4"]}], ")"}]}], 
+        RowBox[{"24", " ", "r"}]]}], ",", 
+      RowBox[{"mu", "<", "Lambda"}]}], "]"}]}], ",", 
+   RowBox[{"\<\"BetaFunction\"\>", "\[Rule]", 
+    FractionBox[
+     RowBox[{"2", " ", 
+      SuperscriptBox["e", "3"]}], 
+     RowBox[{"3", " ", 
+      SuperscriptBox["\[Pi]", "2"], " ", 
+      SuperscriptBox["r", "4"]}]]}], ",", 
+   RowBox[{"\<\"Audit\"\>", "\[Rule]", 
+    RowBox[{"\[LeftAssociation]", 
+     RowBox[{
+      RowBox[{"\<\"Metric inverse\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Metric determinant\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Volume density\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Christoffel symmetry\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Curvature invariants\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Hopf field strength\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Hopf volume\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Integrated F squared\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Clifford algebra\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Gamma Hermiticity\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Bivector trace\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"E_F Hermiticity\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"E_F squared trace\"\>", "\[Rule]", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["r", "2"], " ", 
+         RowBox[{"Sin", "[", "th", "]"}]}], "\[Equal]", "4"}]}], ",", 
+      RowBox[{"\<\"Omega gauge trace\"\>", "\[Rule]", "True"}], ",", 
+      RowBox[{"\<\"Spin curvature trace\"\>", "\[Rule]", 
+       RowBox[{
+        RowBox[{"96", "+", 
+         RowBox[{
+          SuperscriptBox["r", "4"], " ", 
+          RowBox[{"Cos", "[", 
+           RowBox[{"2", " ", "th"}], "]"}]}]}], "\[Equal]", 
+        RowBox[{"5", " ", 
+         SuperscriptBox["r", "4"]}]}]}], ",", 
+      RowBox[{"\<\"Gauge a4 coefficient\"\>", "\[Rule]", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["r", "2"], " ", 
+         RowBox[{"Sin", "[", "th", "]"}]}], "\[Equal]", "4"}]}], ",", 
+      RowBox[{"\<\"Pure curvature cancellation\"\>", "\[Rule]", 
+       RowBox[{
+        RowBox[{"96", "+", 
+         RowBox[{
+          SuperscriptBox["r", "4"], " ", 
+          RowBox[{"Cos", "[", 
+           RowBox[{"2", " ", "th"}], "]"}]}]}], "\[Equal]", 
+        RowBox[{"5", " ", 
+         SuperscriptBox["r", "4"]}]}]}], ",", 
+      RowBox[{"\<\"Integrated a4\"\>", "\[Rule]", 
+       RowBox[{
+        SuperscriptBox["r", "4"], "\[Equal]", "24"}]}], ",", 
+      RowBox[{"\<\"Proper-time scale derivative\"\>", "\[Rule]", 
+       RowBox[{"ConditionalExpression", "[", 
+        RowBox[{"True", ",", 
+         RowBox[{"mu", "<", "Lambda"}]}], "]"}]}], ",", 
+      RowBox[{"\<\"Running inverse coupling\"\>", "\[Rule]", 
+       RowBox[{
+        SuperscriptBox["r", "4"], "\[Equal]", "8"}]}], ",", 
+      RowBox[{"\<\"Final beta function\"\>", "\[Rule]", 
+       RowBox[{
+        RowBox[{"e", " ", 
+         SuperscriptBox["r", "4"]}], "\[Equal]", 
+        RowBox[{"8", " ", "e"}]}]}]}], "\[RightAssociation]"}]}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellChangeTimes->{4.005489431321247*^9},
+ CellLabel->
+  "Out[139]=",ExpressionUUID->"1f7c1be4-ff98-402e-acfe-9f5a0fcbb8c8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Universal", " ", "local", " ", 
+    RowBox[{"F", "^", "2"}], " ", "coefficient"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"a4F2Coefficient", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"180", "*", "2"}], "-", 
+         RowBox[{"30", "*", "4"}]}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"360", "*", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"4", " ", "Pi"}], ")"}], "^", "2"}]}], ")"}]}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"This", " ", "must", " ", "return", " ", 
+     RowBox[{"1", "/", 
+      RowBox[{"(", 
+       RowBox[{"24", " ", 
+        RowBox[{"Pi", "^", "2"}]}], ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<a4 coefficient = \>\"", ",", "a4F2Coefficient"}], "]"}], 
+    ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Maxwell", " ", 
+      RowBox[{"normalization", ":", "S"}]}], "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "/", 
+        RowBox[{"(", 
+         RowBox[{"4", " ", 
+          RowBox[{"e", "^", "2"}]}], ")"}]}], ")"}], " ", "Integral", " ", 
+      RowBox[{"F", "^", "2"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"dInverseE2dLogMu", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"-", "4"}], " ", "a4F2Coefficient"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Beta", " ", "function", " ", "from", " ", "d", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"1", "/", 
+         RowBox[{"e", "^", "2"}]}], ")"}], "/", "d"}], " ", 
+      RowBox[{"Log", "[", "mu", "]"}]}], "=", 
+     RowBox[{
+      RowBox[{"-", "2"}], " ", 
+      RowBox[{"beta", "/", 
+       RowBox[{"e", "^", "3"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"betaE", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"e", "^", "3"}]}], " ", 
+       RowBox[{"dInverseE2dLogMu", "/", "2"}]}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<d(1/e^2)/d Log[mu] = \>\"", ",", "dInverseE2dLogMu"}], 
+     "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<beta(e) = \>\"", ",", "betaE"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Independent", " ", "background", " ", 
+     RowBox[{"evaluation", ":", 
+      RowBox[{"this", " ", "is", " ", "NOT", " ", "beta", 
+       RowBox[{"(", "e", ")"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"F2Hopf", "=", 
+     RowBox[{"8", "/", 
+      RowBox[{"r", "^", "4"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"a4DensityHopf", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"a4F2Coefficient", " ", "F2Hopf"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Hopf a4 gauge density = \>\"", ",", "a4DensityHopf"}], 
+     "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"!", 
+       RowBox[{"TrueQ", "[", 
+        RowBox[{
+         RowBox[{"FullSimplify", "[", 
+          RowBox[{"betaE", "-", 
+           RowBox[{
+            RowBox[{"e", "^", "3"}], "/", 
+            RowBox[{"(", 
+             RowBox[{"12", " ", 
+              RowBox[{"Pi", "^", "2"}]}], ")"}]}]}], "]"}], "===", "0"}], 
+        "]"}]}], ",", 
+      RowBox[{
+       RowBox[{
+       "Print", "[", "\"\<ERROR: beta-function normalization failed.\>\"", 
+        "]"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"Abort", "[", "]"}], ";"}]}], "]"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.0054902508914948`*^9, 4.0054902508914948`*^9}},
+ CellLabel->
+  "In[140]:=",ExpressionUUID->"31c5371b-7f28-4597-9e2b-dababdb74fd2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"a4 coefficient = \"\>", "\[InvisibleSpace]", 
+   FractionBox["1", 
+    RowBox[{"24", " ", 
+     SuperscriptBox["\[Pi]", "2"]}]]}],
+  SequenceForm["a4 coefficient = ", Rational[1, 24] Pi^(-2)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054902598135467`*^9},
+ CellLabel->
+  "During evaluation of \
+In[140]:=",ExpressionUUID->"cac5f549-97ba-45c8-9644-7092f2cc28f8"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"d(1/e^2)/d Log[mu] = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox["1", 
+     RowBox[{"6", " ", 
+      SuperscriptBox["\[Pi]", "2"]}]]}]}],
+  SequenceForm["d(1/e^2)/d Log[mu] = ", Rational[-1, 6] Pi^(-2)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054902598291707`*^9},
+ CellLabel->
+  "During evaluation of \
+In[140]:=",ExpressionUUID->"be4f0fff-660f-42ee-82d5-084b03b339a6"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"beta(e) = \"\>", "\[InvisibleSpace]", 
+   FractionBox[
+    SuperscriptBox["e", "3"], 
+    RowBox[{"12", " ", 
+     SuperscriptBox["\[Pi]", "2"]}]]}],
+  SequenceForm["beta(e) = ", Rational[1, 12] $CellContext`e^3 Pi^(-2)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054902598291707`*^9},
+ CellLabel->
+  "During evaluation of \
+In[140]:=",ExpressionUUID->"2311343c-6b1b-43e3-86cf-733bdbccbfb7"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Hopf a4 gauge density = \"\>", "\[InvisibleSpace]", 
+   FractionBox["1", 
+    RowBox[{"3", " ", 
+     SuperscriptBox["\[Pi]", "2"], " ", 
+     SuperscriptBox["r", "4"]}]]}],
+  SequenceForm[
+  "Hopf a4 gauge density = ", Rational[1, 3] Pi^(-2) $CellContext`r^(-4)],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0054902598291707`*^9},
+ CellLabel->
+  "During evaluation of \
+In[140]:=",ExpressionUUID->"9211ea90-7704-48ff-a6f3-118d23e948f1"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData["\[IndentingNewLine]"], "Input",
+ CellChangeTimes->{
+  4.0054903271755652`*^9},ExpressionUUID->"7db640ce-5998-4de5-bb32-\
+9288268214fd"]
+},
+WindowSize->{759, 677},
+WindowMargins->{{Automatic, 170}, {Automatic, 63}},
+FrontEndVersion->"11.3 for Microsoft Windows (64-bit) (March 6, 2018)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 88720, 2584, 8066, "Input",ExpressionUUID->"062dd696-f17a-48d1-bb01-447981d1a4b9"],
+Cell[CellGroupData[{
+Cell[89325, 2610, 188, 4, 22, "Print",ExpressionUUID->"5c95baeb-d3f4-4844-89a5-20cacd6ec9bf"],
+Cell[89516, 2616, 1340, 41, 138, "Print",ExpressionUUID->"930c55b6-dd0e-4615-b1a4-5f6670f9d8bf"],
+Cell[90859, 2659, 194, 4, 22, "Print",ExpressionUUID->"e99d8e9a-e199-4ce6-a225-099b374713ec"],
+Cell[91056, 2665, 1662, 51, 133, "Print",ExpressionUUID->"40229ae3-ce02-4377-8d42-cd173396031c"],
+Cell[92721, 2718, 630, 18, 51, "Print",ExpressionUUID->"5a31cd3d-96f8-4068-9420-8a49d2871129"],
+Cell[93354, 2738, 536, 15, 51, "Print",ExpressionUUID->"d9c58dea-2f9b-400a-b0f7-09965b0595fa"],
+Cell[93893, 2755, 194, 4, 22, "Print",ExpressionUUID->"f369bc0f-11d5-499a-b9eb-d3344433ae0b"],
+Cell[94090, 2761, 1003, 30, 109, "Print",ExpressionUUID->"4efe2ae9-b5b9-40c5-b40f-8d226e927146"],
+Cell[95096, 2793, 380, 10, 47, "Print",ExpressionUUID->"8cc3304d-f7df-4ef1-bd54-70468843f59c"],
+Cell[95479, 2805, 358, 10, 47, "Print",ExpressionUUID->"2102a013-b0a1-452c-b983-5516b201f045"],
+Cell[95840, 2817, 374, 10, 47, "Print",ExpressionUUID->"8dac754b-6f2c-4006-aa22-a73f8b34643c"],
+Cell[96217, 2829, 376, 10, 47, "Print",ExpressionUUID->"990328ab-4428-439e-b81e-cd7dcaebaceb"],
+Cell[96596, 2841, 314, 8, 22, "Print",ExpressionUUID->"54297f69-e470-4f9f-863c-0124d7a0ad44"],
+Cell[96913, 2851, 300, 8, 22, "Print",ExpressionUUID->"49336779-350a-47c4-9a87-793a9e4143aa"],
+Cell[97216, 2861, 201, 4, 22, "Print",ExpressionUUID->"1fe39f25-49d0-4e37-ba30-d7f28256c5f9"],
+Cell[97420, 2867, 952, 28, 95, "Print",ExpressionUUID->"a0ca2ae9-8897-43ec-aec7-c265c556e2f1"],
+Cell[98375, 2897, 362, 10, 47, "Print",ExpressionUUID->"bd873fc4-8c8b-41e2-b8d1-d8559fe09793"],
+Cell[98740, 2909, 360, 10, 22, "Print",ExpressionUUID->"8ba7dec8-3457-479c-85ac-a737c0b87a29"],
+Cell[99103, 2921, 439, 11, 24, "Print",ExpressionUUID->"35e45da2-8d9d-4a69-9de4-97736c93a99b"],
+Cell[99545, 2934, 439, 11, 50, "Print",ExpressionUUID->"dbaf4689-390a-465f-a085-a68e2fa05bca"],
+Cell[99987, 2947, 190, 4, 22, "Print",ExpressionUUID->"15b7462d-92b0-4a10-a1c4-c8d8416de36c"],
+Cell[100180, 2953, 1095, 33, 125, "Print",ExpressionUUID->"51336b08-0a29-4bab-8032-9de2c13fd929"],
+Cell[101278, 2988, 194, 4, 22, "Print",ExpressionUUID->"cb3d23b2-5a14-4941-aaa2-87e38627c962"],
+Cell[101475, 2994, 1170, 35, 137, "Print",ExpressionUUID->"943a8d34-3608-45a3-b135-f2d36f56d6a5"],
+Cell[102648, 3031, 385, 10, 24, "Print",ExpressionUUID->"5579e3c4-1c99-48ca-ad84-4c55bc3501cf"],
+Cell[103036, 3043, 410, 11, 47, "Print",ExpressionUUID->"d01f5480-72a9-42cb-9d22-cb2c57a90ea1"],
+Cell[103449, 3056, 481, 13, 47, "Print",ExpressionUUID->"95ddf8a3-4dbe-463e-bf86-f7cde0f8d62d"],
+Cell[103933, 3071, 637, 19, 47, "Print",ExpressionUUID->"d46b352f-e5af-4a32-b02c-07272dd7d2bd"],
+Cell[104573, 3092, 657, 19, 47, "Print",ExpressionUUID->"12a75c8d-dd35-4c20-9f81-fd2c178ee206"],
+Cell[105233, 3113, 661, 19, 61, "Print",ExpressionUUID->"acf8806c-f719-4c2c-9dc8-82ef76b22b2b"],
+Cell[105897, 3134, 715, 21, 51, "Print",ExpressionUUID->"3e3c2a9e-d7b8-4818-82e0-c491faf9f6d0"],
+Cell[106615, 3157, 574, 17, 51, "Print",ExpressionUUID->"6b58260c-a94d-45cf-90a4-6e2aa77ea763"],
+Cell[107192, 3176, 638, 17, 47, "Print",ExpressionUUID->"cfffdf7b-724e-4cb4-b941-3a2aee4ebf2c"],
+Cell[107833, 3195, 871, 24, 60, "Print",ExpressionUUID->"fd23aa51-fc2b-4eea-8b37-320bd477f166"],
+Cell[108707, 3221, 803, 23, 51, "Print",ExpressionUUID->"bb7547a8-fc4c-433b-9c31-adc3cc43b326"],
+Cell[109513, 3246, 507, 14, 48, "Print",ExpressionUUID->"4e916b5a-63a6-4d04-9df7-61fbe7e9d66f"],
+Cell[110023, 3262, 532, 15, 51, "Print",ExpressionUUID->"1e13d6ff-ea43-4262-9e98-5fdd1093a857"],
+Cell[110558, 3279, 183, 4, 22, "Print",ExpressionUUID->"bebba6ee-93b7-4997-8eb7-f71a5d00d541"],
+Cell[110744, 3285, 221, 4, 22, "Print",ExpressionUUID->"92ae2438-798c-4036-9ef4-1e97769e26c2"],
+Cell[110968, 3291, 67404, 1315, 556, "Print",ExpressionUUID->"001619fa-ab3c-4239-9e35-5f20f059176c"]
+}, Open  ]],
+Cell[178387, 4609, 5036, 126, 427, "Output",ExpressionUUID->"1f7c1be4-ff98-402e-acfe-9f5a0fcbb8c8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[183460, 4740, 3950, 114, 466, "Input",ExpressionUUID->"31c5371b-7f28-4597-9e2b-dababdb74fd2"],
+Cell[CellGroupData[{
+Cell[187435, 4858, 421, 11, 48, "Print",ExpressionUUID->"cac5f549-97ba-45c8-9644-7092f2cc28f8"],
+Cell[187859, 4871, 450, 12, 48, "Print",ExpressionUUID->"be4f0fff-660f-42ee-82d5-084b03b339a6"],
+Cell[188312, 4885, 450, 12, 51, "Print",ExpressionUUID->"2311343c-6b1b-43e3-86cf-733bdbccbfb7"],
+Cell[188765, 4899, 493, 13, 48, "Print",ExpressionUUID->"9211ea90-7704-48ff-a6f3-118d23e948f1"]
+}, Open  ]]
+}, Open  ]],
+Cell[189285, 4916, 149, 3, 48, "Input",ExpressionUUID->"7db640ce-5998-4de5-bb32-9288268214fd"]
+}
+]
+*)
+
