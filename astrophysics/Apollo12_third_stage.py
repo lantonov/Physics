@@ -15,7 +15,7 @@ omega_moon = 2 * np.pi / (27.3 * 24 * 3600)  # rad/s
 
 # Simulation parameters
 dt = 3600  # time step: 1 hour
-steps = 24 * 1000  # simulate 10 days
+steps = 24 * 1000  # simulate 1000 days
 
 # Initialize arrays
 pos = np.zeros((steps, 2))

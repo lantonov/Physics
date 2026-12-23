@@ -3,11 +3,12 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
 # Stereographic projection from S^3 to R^3 (project from north pole)
-def stereographic_proj(q):
+def stereographic_proj(q, epsilon=1e-8):
     denom = 1 - q[0]
-    # q in R^4, q = (q0,q1,q2,q3), q0 != 1 (north pole)
-    if np.abs(denom) < 1e-10:  # Small threshold to prevent division by zero
-        return np.array([np.nan, np.nan, np.nan])  # Return NaNs or handle appropriately
+    if np.abs(denom) < epsilon:
+        # Here we can choose either to return a placeholder (like NaN)
+        # or slightly perturb the denominator.
+        denom = epsilon if denom >= 0 else -epsilon
     return q[1:] / denom
 
 # Parameterize a curve on S^3 (e.g., a loxodrome)
