@@ -35,9 +35,6 @@ rho = rho[mask]
 
 print(f"Selected {len(u)} visibilities in 0.5–3 Gλ annulus")
 
-# ------------------------------------------------------------
-# 3. Crescent model with FIXED R_out
-# ------------------------------------------------------------
 def crescent_visibility(params, u, v, Rout):
     """
     params = [I0, f, dalpha, dbeta]
@@ -50,19 +47,16 @@ def crescent_visibility(params, u, v, Rout):
     phase_shift = np.exp(-2j * np.pi * (u * dalpha + v * dbeta))
 
     x_out = 2 * np.pi * Rout * rho
-    x_in  = 2 * np.pi * Rin  * rho
+    x_in = 2 * np.pi * Rin * rho
 
     x_out = np.where(x_out == 0, 1e-20, x_out)
-    x_in  = np.where(x_in  == 0, 1e-20, x_in)
+    x_in = np.where(x_in == 0, 1e-20, x_in)
 
     V_out = 2 * j1(x_out) / x_out
-    V_in  = 2 * j1(x_in)  / x_in
+    V_in = 2 * j1(x_in) / x_in
 
     return I0 * (V_out - phase_shift * V_in)
 
-# ------------------------------------------------------------
-# 4. Residuals
-# ------------------------------------------------------------
 def residuals(params):
     V_model = crescent_visibility(params, u, v, Rout_fixed)
     res = np.concatenate([
@@ -72,12 +66,13 @@ def residuals(params):
     return np.nan_to_num(res, nan=0.0, posinf=0.0, neginf=0.0)
 
 # ------------------------------------------------------------
-# 5. Fix R_out to ~20 μas
+# Crescent fit with FIXED Rout and WIDE offset bounds
 # ------------------------------------------------------------
-# 20 μas → radians
+
+# 20 μas in radians
 Rout_fixed = 20e-6 * np.pi / (180 * 3600)
 
-# Initial guesses
+# initial guesses
 I0_init = np.median(amp)
 f_init = 0.5
 dalpha_init = 0.0
@@ -85,17 +80,18 @@ dbeta_init = 0.0
 
 p0 = np.array([I0_init, f_init, dalpha_init, dbeta_init])
 
+# widen offset bounds to ±2e-9 rad
 bounds_lower = [0.0, 0.1, -2e-9, -2e-9]
-bounds_upper = [I0_init*10, 0.99, 2e-9, 2e-9]
+bounds_upper = [I0_init*10, 0.99,  2e-9,  2e-9]
 
-print("Running crescent fit with fixed R_out...")
+print("Running crescent fit with fixed R_out and wide offset bounds...")
 res = least_squares(residuals, p0, bounds=(bounds_lower, bounds_upper),
-                    verbose=2, max_nfev=200)
+                    verbose=2, max_nfev=500)
 
 I0, f, dalpha, dbeta = res.x
 Rin = f * Rout_fixed
 
-print("\n=== Crescent Fit Results (Baseline-Filtered, Fixed R_out) ===")
+print("\n=== Crescent Fit Results (Fixed R_out, Wide Offsets) ===")
 print(f"I0      = {I0:.4f} Jy")
 print(f"R_out   = {Rout_fixed:.3e} rad (fixed)")
 print(f"R_in    = {Rin:.3e} rad (f = {f:.3f})")

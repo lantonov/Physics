@@ -35,7 +35,7 @@ class SasakianS7Geometry:
         Set up stereographic coordinate system for S^7.
         
         We use stereographic projection from north pole (0,0,0,0,0,0,0,1)
-        mapping S^7 \ {north pole} → R^7.
+        mapping         S^7 \\ {north pole} → R^7.
         """
         # Create coordinate grid in R^7 (stereographic coordinates)
         max_radius = 2.0  # Controls how much of S^7 we cover

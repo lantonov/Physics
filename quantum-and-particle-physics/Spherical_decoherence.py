@@ -147,7 +147,7 @@ for i in range(N_trials):
     B_before = float(B_trial_ext | E2)
     A_vals_before.append(A_before)
     B_vals_before.append(B_before)
-    
+
     # Apply the Lorentz boost.
     A_trial_boosted = L_boost * A_trial_ext * compute_reverse(L_boost)
     B_trial_boosted = L_boost * B_trial_ext * compute_reverse(L_boost)

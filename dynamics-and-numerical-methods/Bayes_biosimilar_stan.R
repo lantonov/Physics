@@ -179,7 +179,7 @@ ggplot(df_posterior, aes(x = diff)) +
   annotate("text", x = 0.4, y = max(density(diff_post)$y) * 0.9,
            label = paste0("P(similar) = ", round(prob_similar, 3))) +
   labs(title = "Posterior Distribution of Difference (mu_b - mu_r)",
-       subtitle = "Dashed lines show equivalence margin (±0.5%)",
+       subtitle = "Dashed lines show equivalence margin (Â±0.5%)",
        x = "Difference (%)", y = "Density") +
   theme_minimal()
 

@@ -48,7 +48,7 @@ plt.figure(figsize=(12, 10))
 
 # Plot bounded spiral
 plt.subplot(2, 2, 1)
-plt.plot(x_sech, y_sech, label=f'$r = {R_bounded} \cdot \mathrm{{sech}}({k}\\theta)$', 
+plt.plot(x_sech, y_sech, label=fr'$r = {R_bounded} \cdot \mathrm{{sech}}({k}\theta)$',
          color='navy', linewidth=2)
 plt.title("Bounded Poinsot Spiral")
 plt.xlabel("x")
@@ -61,7 +61,7 @@ plt.legend()
 plt.subplot(2, 2, 2)
 plt.plot(x_csch_pos, y_csch_pos, color='crimson', linewidth=2, label='$\\theta > 0$')
 plt.plot(x_csch_neg, y_csch_neg, color='darkred', linewidth=2, linestyle='--', label='$\\theta < 0$')
-plt.title(f"Asymptotic Poinsot Spiral\n$r = {R_asymptotic} \cdot \mathrm{{csch}}({k}\\theta)$")
+plt.title(fr"Asymptotic Poinsot Spiral\n$r = {R_asymptotic} \cdot \mathrm{{csch}}({k}\theta)$")
 plt.xlabel("x")
 plt.ylabel("y")
 plt.axis("equal")
@@ -70,12 +70,12 @@ plt.legend()
 
 # Combined plot
 plt.subplot(2, 1, 2)
-plt.plot(x_sech, y_sech, label='Bounded: $r = \mathrm{sech}(k\\theta)$', 
+plt.plot(x_sech, y_sech, label=r'Bounded: $r = \mathrm{sech}(k\theta)$',
          color='navy', linewidth=2)
 plt.plot(x_csch_pos, y_csch_pos, color='crimson', linewidth=2, 
-         label='Asymptotic: $r = \mathrm{csch}(k\\theta)$, $\\theta > 0$')
+         label=r'Asymptotic: $r = \mathrm{csch}(k\theta)$, $\theta > 0$')
 plt.plot(x_csch_neg, y_csch_neg, color='darkred', linewidth=2, linestyle='--',
-         label='Asymptotic: $r = \mathrm{csch}(k\\theta)$, $\\theta < 0$')
+         label=r'Asymptotic: $r = \mathrm{csch}(k\theta)$, $\theta < 0$')
 plt.title("Poinsot Spirals Comparison")
 plt.xlabel("x")
 plt.ylabel("y")

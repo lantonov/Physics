@@ -33,10 +33,16 @@ def gamma4(s, nu=0.5):
     norm = np.linalg.norm(raw)  # sqrt(1 + sin^2 s)
     return raw / norm if norm > 1e-10 else raw
 
-# Numerical derivative
+# Numerical derivative with tangent projection
 def gamma4_dot(s, nu=0.5):
-    eps = 1e-6
-    return (gamma4(s + eps, nu) - gamma4(s - eps, nu)) / (2 * eps)
+    eps = 1e-8
+    g_plus = gamma4(s + eps, nu)
+    g_minus = gamma4(s - eps, nu)
+    gdot = (g_plus - g_minus) / (2 * eps)
+    g = gamma4(s, nu)
+    radial = np.dot(gdot, g)
+    gdot = gdot - radial * g  # Project to tangent space
+    return gdot
 
 # Hopf coordinates with robust extraction
 def hopf_project(gamma):
@@ -52,10 +58,7 @@ def hopf_project(gamma):
         sin_theta_sin_psi /= r2
         cos_theta /= r2
     theta = np.arccos(np.clip(cos_theta, -1.0, 1.0))  # Stability clip
-    if np.sin(theta) < 1e-10:  # Pole degeneracy: set psi=0
-        psi = 0.0
-    else:
-        psi = np.arctan2(sin_theta_sin_psi, sin_theta_cos_psi)
+    psi = np.arctan2(sin_theta_sin_psi, sin_theta_cos_psi)
     return theta, psi
 
 # Extract phi = arg(z1) - arg(z2)
@@ -67,7 +70,7 @@ def get_phi(gamma):
     arg_z2 = np.angle(z2)
     return arg_z1 - arg_z2
 
-# Signed spherical excess (flipped normal for southern orientation)
+# Signed spherical excess (flipped normal for southern orientation) - FIXED: use 1 + dot(p1, p2) for correct spherical formula
 def signed_spherical_area(points):
     normal = -np.mean(points, axis=0)  # Flip for left-handed chirality
     normal /= np.linalg.norm(normal) + 1e-12  # Avoid div0
@@ -78,10 +81,10 @@ def signed_spherical_area(points):
         p2 = points[(i + 1) % n]
         cross = np.cross(p1, p2)
         signed_mag = np.dot(cross, normal)
-        area += np.arctan2(signed_mag, np.clip(np.dot(p1, p2), -1, 1))
+        area += np.arctan2(signed_mag, 1 + np.clip(np.dot(p1, p2), -1, 1))
     return area
 
-# Line integral with bidirectional unwrapping and closure
+# Line integral with bidirectional unwrapping and closure - FIXED: use -0.5 for correct monopole sign
 def line_integral_berry(thetas, psis, phis):
     # Bidirectional clipped diffs
     dphi = np.diff(phis)
@@ -93,7 +96,7 @@ def line_integral_berry(thetas, psis, phis):
     cos_theta_mid = np.cos((thetas[:-1] + thetas[1:]) / 2)
 
     # Open integral
-    integrand = 0.5 * (dphi + cos_theta_mid * dpsi)
+    integrand = -0.5 * (dphi + cos_theta_mid * dpsi)  # FIXED sign
     gamma_open = np.sum(integrand)
 
     # Closure with rounded integer winding
@@ -104,7 +107,7 @@ def line_integral_berry(thetas, psis, phis):
     total_delta_psi = 2 * np.pi * w_psi_est
     closure_dpsi = total_delta_psi - np.sum(dpsi)
     closure_theta_mid = np.cos((thetas[-1] + thetas[0]) / 2)
-    gamma_closure = 0.5 * (closure_dphi + closure_theta_mid * closure_dpsi)
+    gamma_closure = -0.5 * (closure_dphi + closure_theta_mid * closure_dpsi)  # FIXED sign
 
     return gamma_open + gamma_closure
 
@@ -122,7 +125,7 @@ def extract_berry_phase(U):
     u11 = q[0] + 1j * q[1]
     return np.angle(u11) % (2 * np.pi)
 
-# Core computation
+# Core computation - FIXED: use projected dot , robust Hopf
 def compute_berry_phases(N, nu=0.5):
     s_vals = np.linspace(0, 2 * np.pi, N)
     ds = s_vals[1] - s_vals[0]
@@ -147,7 +150,7 @@ def compute_berry_phases(N, nu=0.5):
     psis_unw = np.unwrap(psis)
     phis_unw = np.unwrap(phis)
 
-    points = np.array([[np.sin(th) * np.cos(ps), np.sin(th) * np.sin(ps), np.cos(th)] 
+    points = np.array([[np.sin(th) * np.cos(ps), np.sin(th) * np.sin(ps), np.cos(th)]
                        for th, ps in zip(thetas, psis_unw)])
     area_signed = signed_spherical_area(points)
 
@@ -177,14 +180,24 @@ df = df.round(4)  # Precision as in table
 # Print console table
 print(df.to_string(index=False))
 
-# LaTeX table using Styler (suppress FutureWarning)
+# LaTeX table using Styler (suppress FutureWarning, hide index)
 latex_caption = r'Convergence of Berry phase methods for $\nu=0.5$. All values modulo $2\pi$; target $\pi \approx 3.1416$.'
-latex_table = df.style.to_latex(column_format='c|c|c|c|c|c|c', caption=latex_caption)
+latex_table = df.to_latex(index=False, escape=False, column_format='c|c|c|c|c|c|c',
+                          caption=latex_caption)
 print("\nLaTeX Table:\n", latex_table)
 
-# Convergence plot (fixed column selection)
-fig, ax = plt.subplots(figsize=(8, 6))
+# Modulo-adjusted residual for fair comparison
+def mod_residual(val, target):
+    k = np.round((val - target) / (2 * np.pi))
+    return np.abs(val - target - k * 2 * np.pi)
+
 pi_true = np.pi
+residuals = np.array([[mod_residual(row[col], pi_true) for col in ['Hopf Signed (rad)', 'Line Integral (rad)', 'Magnus SU(2) (rad)', 'Path-Ordered (rad)']] for _, row in df.iterrows()])
+max_res = np.max(residuals[-1])  # At N=2000
+print(f"\nMax modulo-adjusted residual at N=2000: {max_res:.2e} rad")
+
+# Convergence plot (fixed column selection, modulo residuals)
+fig, ax = plt.subplots(figsize=(8, 6))
 Ns_arr = np.array(Ns)
 methods = {
     'Hopf': 'Hopf Signed (rad)',
@@ -195,17 +208,14 @@ methods = {
 colors = ['blue', 'green', 'red', 'orange']
 for i, (label, col) in enumerate(methods.items()):
     vals = df[col].values
-    ax.semilogy(Ns_arr, np.abs(vals - pi_true), 'o-', label=label, color=colors[i], linewidth=2)
+    res = np.array([mod_residual(v, pi_true) for v in vals])
+    ax.semilogy(Ns_arr, res, 'o-', label=label, color=colors[i], linewidth=2)
 
 ax.set_xlabel('Discretization $N$', fontsize=12)
-ax.set_ylabel('Residual $|\\gamma - \\pi|$ (rad)', fontsize=12)
+ax.set_ylabel('Modulo-adjusted Residual $|\\gamma - \\pi|_{2\\pi}$ (rad)', fontsize=12)
 ax.set_title('Convergence to Topological $\\pi$-Phase', fontsize=14)
 ax.legend()
 ax.grid(True, alpha=0.3)
 plt.tight_layout()
 plt.savefig('convergence.pdf', dpi=300, bbox_inches='tight')  # Archival plot
 plt.close()  # Non-interactive
-
-# Residual diagnostics
-max_res = np.max(np.abs(df[list(methods.values())].values - pi_true))
-print(f"\nMax residual at N=2000: {max_res:.2e} rad")

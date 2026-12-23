@@ -6,7 +6,7 @@ from scipy.ndimage import gaussian_filter1d
 # --------------------------------------
 # 1. Parameters
 # --------------------------------------
-N = 500
+N = 100_000
 
 # Bulge (spherical harmonics)
 l_bulge = 4
