@@ -17,18 +17,20 @@ y = np.linspace(-Ly/2, Ly/2, Ny)
 z = np.linspace(-Lz/2, Lz/2, Nz)
 X, Y, Z = np.meshgrid(x, y, z, indexing='ij')  # Create a 3D grid
 
-# Initialize stress-energy tensor
-T_munu = np.zeros((4, 4, Nx, Ny, Nz))
-
 # Stress-energy tensor
 rho = 1.0  # Energy density inside the parallelepiped
 p = 0.0    # Pressure (for simplicity)
 
 T_munu = np.zeros((4, 4, Nx, Ny, Nz))
-T_munu[0, 0] = rho * (np.abs(x) <= Lx/2) * (np.abs(y) <= Ly/2) * (np.abs(z) <= Lz/2)
-T_munu[1, 1] = p * (np.abs(x) <= Lx/2) * (np.abs(y) <= Ly/2) * (np.abs(z) <= Lz/2)
-T_munu[2, 2] = p * (np.abs(x) <= Lx/2) * (np.abs(y) <= Ly/2) * (np.abs(z) <= Lz/2)
-T_munu[3, 3] = p * (np.abs(x) <= Lx/2) * (np.abs(y) <= Ly/2) * (np.abs(z) <= Lz/2)
+inside_box = (
+    (np.abs(X) <= Lx / 2)
+    & (np.abs(Y) <= Ly / 2)
+    & (np.abs(Z) <= Lz / 2)
+)
+T_munu[0, 0] = rho * inside_box
+T_munu[1, 1] = p * inside_box
+T_munu[2, 2] = p * inside_box
+T_munu[3, 3] = p * inside_box
 
 # Iterative solver
 tolerance = 1e-6
@@ -171,14 +173,3 @@ def compute_einstein_tensor(f, gx, gy, gz, dx, dy, dz):
             G_munu[mu, nu] = Ricci[mu, nu] - 0.5 * g[mu] * R
 
     return G_munu
-    
-# Update metric components
-    residual = np.max(np.abs(G_munu - kappa * T_munu))
-    if residual < tolerance:
-        break
-    
-    # Update metric using relaxation or Newton-Raphson
-    f, gx, gy, gz = update_metric(f, gx, gy, gz, G_munu, T_munu, dx, dy, dz)
-
-# Output the final metric
-print("Converged after", iteration, "iterations.")

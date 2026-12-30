@@ -19,15 +19,15 @@ data {
   int<lower=1> n_lot;
   int<lower=1> n_type;
   int<lower=1> n_pkg;
-  
+
   vector[N] y;
   vector[N] time;
   vector[N] arr;            // exp(E*/R * (1/Tref - 1/T))
-  
+
   array[N] int<lower=1,upper=n_lot>   lot;
   array[N] int<lower=1,upper=n_type>  type;
   array[N] int<lower=1,upper=n_pkg>   pkg;
-  
+
   real<lower=0> R_const;
   real          T_ref;
 }
@@ -36,13 +36,13 @@ parameters {
   vector[n_type] alpha_type_raw;
   vector<lower=0>[n_type] k_type_raw;
   real E_star;
-  
+
   real<lower=0> sd_alpha_lot;
   real<lower=0> sd_k_lot;
-  
+
   vector[n_lot] z_alpha_lot;
   vector[n_lot] z_k_lot;
-  
+
   vector[n_pkg] alpha_pkg;
   real<lower=0> sigma;
 }
@@ -56,16 +56,16 @@ model {
   alpha_type_raw ~ std_normal();
   k_type_raw     ~ std_normal();
   E_star         ~ normal(20, 10);
-  
+
   sd_alpha_lot   ~ normal(0, 2);
   sd_k_lot       ~ normal(0, 1);
-  
+
   z_alpha_lot ~ std_normal();
   z_k_lot     ~ std_normal();
-  
+
   alpha_pkg   ~ normal(0, 2);
   sigma       ~ normal(0, 2);
-  
+
   vector[N] mu;
   for (i in 1:N) {
     real alpha = alpha_type[type[i]] + sd_alpha_lot * z_alpha_lot[lot[i]];
@@ -79,12 +79,12 @@ generated quantities {
   vector[N] y_rep;
   vector[N] log_lik;
   real shelf_life_5C;   // bonus: predicted months until 95% potency at 5°C
-  
+
   // Compute one example shelf-life (average over types)
   real arr_5C = exp(E_star / R_const * (1/T_ref - 1/278.15));  // 5°C = 278.15 K
   real k_mean = mean(k_type);
   shelf_life_5C = 5.0 / (k_mean * arr_5C);   // time to lose 5% potency
-  
+
   for (i in 1:N) {
     real alpha = alpha_type[type[i]] + sd_alpha_lot * z_alpha_lot[lot[i]];
     real k     = k_type[type[i]]     + sd_k_lot     * z_k_lot[lot[i]];

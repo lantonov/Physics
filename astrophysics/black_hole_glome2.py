@@ -87,7 +87,7 @@ for i, m in enumerate(m_values_for_ell[1]):
     c = axs[i].contourf(PHI, THETA, Y_vals, 50, cmap='viridis')
     axs[i].set_title(r'$\ell = 1, \; m = %d$' % m)
     fig.colorbar(c, ax=axs[i])
-plt.suptitle('Angular Eigenfunctions |Y$_\ell^m(\theta, \phi)$| for ℓ = 1 (approximation)')
+plt.suptitle(r'Angular Eigenfunctions |Y$_\ell^m(\theta, \phi)$| for ℓ = 1 (approximation)')
 plt.tight_layout(rect=[0, 0.03, 1, 0.95])
 plt.show()
 

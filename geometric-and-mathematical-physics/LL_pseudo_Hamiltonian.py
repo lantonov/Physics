@@ -24,7 +24,7 @@ fig, ax = plt.subplots(1,2, figsize=(14,5))
 
 # LL pseudotensor
 c1 = ax[0].contourf(Psi, Theta, tau_tt_avg, levels=50, cmap='viridis')
-ax[0].set_title("Time-averaged LL pseudotensor τ^{tt}(\psi,θ)")
+ax[0].set_title(r"Time-averaged LL pseudotensor τ^{tt}(\psi,θ)")
 ax[0].set_xlabel("ψ")
 ax[0].set_ylabel("θ")
 fig.colorbar(c1, ax=ax[0])

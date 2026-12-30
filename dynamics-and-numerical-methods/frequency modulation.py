@@ -21,14 +21,21 @@ plt.ylabel("Signal amplitude")
 plt.title("Test Signal with Sinusoidal Modulation")
 plt.show()
 
-# Compute the periodogram
-f, Pxx = periodogram(signal, fs)
+# Remove the baseline and taper the signal to reduce spectral leakage.
+signal_windowed = (signal - np.mean(signal)) * np.hanning(len(signal))
+
+# Compute the periodogram from the preprocessed signal.
+f, Pxx = periodogram(signal_windowed, fs)
 plt.semilogy(f, Pxx)
 plt.xlabel("Frequency (Hz)")
 plt.ylabel("Power Spectral Density")
-plt.title("Periodogram of the Test Signal")
+plt.title("Periodogram with Detected Peaks")
 plt.show()
 
 # Detect peaks in the periodogram
-peaks, _ = find_peaks(Pxx, height=np.max(Pxx)*0.1)
-print("Peak Frequencies:", f[peaks])
+peaks, properties = find_peaks(Pxx, height=np.max(Pxx) * 0.1)
+if peaks.size > 0:
+    print("Detected peak frequencies (Hz):", f[peaks])
+    print("Peak heights:", properties["peak_heights"])
+else:
+    print("No significant peaks detected.")

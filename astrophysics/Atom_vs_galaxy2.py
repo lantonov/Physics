@@ -76,7 +76,7 @@ plt.title(f'Distribution of $\\theta$ for $Y_{{{l}}}^{{{m}}}$')
 plt.subplot(1, 2, 2)
 plt.hist(chi, bins=100, density=True, color='salmon', edgecolor='k')
 plt.xlabel(r'$\chi = \tanh^{-1}(\cos\theta)$')
-plt.title('Mapped Distribution on $\chi$ (Hyperbolic)')
+plt.title(r'Mapped Distribution on $\chi$ (Hyperbolic)')
 
 plt.tight_layout()
 plt.show()

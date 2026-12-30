@@ -1,15 +1,17 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-psi = np.linspace(-10,10,2000)
+R = 1.0
+k = 0.3
+psi = np.linspace(-10, 10, 2000)
 
 # Closed Hopf fiber projection (sech spiral)
-r_sech = 1/np.cosh(0.3*psi)
+r_sech = R / np.cosh(k * psi)
 x_sech = r_sech*np.cos(psi)
 y_sech = r_sech*np.sin(psi)
 
 # Open Hopf fiber projection (csch spiral)
-r_csch = 1/np.sinh(0.3*psi)
+r_csch = R / np.sinh(k * psi)
 x_csch = r_csch*np.cos(psi)
 y_csch = r_csch*np.sin(psi)
 

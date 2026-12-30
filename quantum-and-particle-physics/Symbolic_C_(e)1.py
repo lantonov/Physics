@@ -73,6 +73,11 @@ def I_n_from_cn(cn, n, S_n):
     factor = (a*(1-e**2))**n
     return sp.simplify( (-1/e) * cn * factor * S_n )
 
+def secular_integral_coeff(cn, n):
+    integrand = sp.sin(theta) * (1 + e*sp.cos(theta))**(-n)
+    S_n = sp.integrate(integrand, (theta, 0, 2*pi))
+    return I_n_from_cn(cn, n, S_n)
+
 I4 = sp.simplify(I_n_from_cn(c4, 4, S4))
 I6 = sp.simplify(I_n_from_cn(c6, 6, S6))
 I8 = sp.simplify(I_n_from_cn(c8, 8, S8))
